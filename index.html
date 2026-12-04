@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <link rel="preload" as="image" href="assets/viking.png"/>
-<link rel="stylesheet" href="landing.css?v=202706"/>
+<link rel="stylesheet" href="landing.css?v=202709"/>
 
   <!-- Estilos del Formulario Oficial de Inscripción y Panel de Jueces -->
   <link rel="stylesheet" href="styles.css?v=202701">
@@ -568,7 +568,12 @@
     </div>
 
     <!-- Photo grid (generado por JS) -->
-    <div class="gal-grid reveal" id="gal-fotos"></div>
+    <div class="gal-grid reveal is-collapsed" id="gal-fotos"></div>
+    <div class="gal-toggle-wrap" id="galToggleWrap">
+      <button type="button" class="btn-gal-toggle" id="btnGalToggle" onclick="toggleGaleriaFotos()" aria-expanded="false" aria-controls="gal-fotos">
+        Ver todas las fotos &#9662;
+      </button>
+    </div>
 
     <!-- Video grid (generado por JS) -->
     <div class="gal-grid" id="gal-videos" style="display:none;"></div>
@@ -1574,7 +1579,7 @@
   <!-- Modales y Scripts de la Página Principal -->
   
 
-<script src="landing.js?v=202701"></script>
+<script src="landing.js?v=202702"></script>
 
 <!-- Modal de Categoría -->
 <div class="cat-modal" id="categoryModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeCategoryModal(event)">

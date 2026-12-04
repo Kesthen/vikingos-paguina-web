@@ -125,6 +125,8 @@ for (var f = 1; f <= TOTAL_FOTOS; f++) {
       '</button>';
   }).join('');
   document.getElementById('count-fotos').textContent = TOTAL_FOTOS;
+  var btnToggle = document.getElementById('btnGalToggle');
+  if (btnToggle) btnToggle.innerHTML = 'Ver todas las fotos (' + TOTAL_FOTOS + ') &#9662;';
 })();
 
 // Generar el grid de videos automáticamente
@@ -144,19 +146,37 @@ for (var f = 1; f <= TOTAL_FOTOS; f++) {
 })();
 
 // ---- Gallery filter tabs ----
+function toggleGaleriaFotos() {
+  var fotos = document.getElementById('gal-fotos');
+  var btn = document.getElementById('btnGalToggle');
+  if (!fotos || !btn) return;
+  var collapsed = fotos.classList.toggle('is-collapsed');
+  btn.setAttribute('aria-expanded', String(!collapsed));
+  if (collapsed) {
+    btn.innerHTML = 'Ver todas las fotos (' + TOTAL_FOTOS + ') &#9662;';
+    var galSection = document.getElementById('galeria');
+    if (galSection) galSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    btn.innerHTML = 'Retraer fotos (mostrar 8) &#9652;';
+  }
+}
+
 function galFilter(tab) {
   var fotos = document.getElementById('gal-fotos');
   var videos = document.getElementById('gal-videos');
+  var toggleWrap = document.getElementById('galToggleWrap');
   var tF = document.getElementById('tab-fotos');
   var tV = document.getElementById('tab-videos');
   if (tab === 'fotos') {
     fotos.style.display = '';
     videos.style.display = 'none';
+    if (toggleWrap) toggleWrap.style.display = 'flex';
     tF.classList.add('active');
     tV.classList.remove('active');
   } else {
     fotos.style.display = 'none';
     videos.style.display = '';
+    if (toggleWrap) toggleWrap.style.display = 'none';
     tV.classList.add('active');
     tF.classList.remove('active');
   }
