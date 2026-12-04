@@ -24,7 +24,7 @@ La portada usa `landing.css` y `landing.js`. El formulario y el panel usan `styl
 
 ## Páginas y recorridos
 
-- **Portada pública:** `index.html` presenta el evento, las categorías, la galería, el reglamento y la información de inscripción (`$280.000` pre-inscripción / `$300.000` ordinaria).
+- **Portada pública:** `index.html` presenta el evento, las categorías, la galería, el reglamento y la información de inscripción (`$300.000` pre-inscripción / `$330.000` ordinaria).
 - **Formulario propio (`#inscripcion-oficial`):** los botones «Inscríbete ahora» y «Acceder al formulario» abren la vista de inscripción incluida en `index.html`. El formulario guarda competidores en Supabase y sube archivos al bucket privado `inscripciones`.
 - **Jueces (`#panel-jueces`):** el botón «Jueces» abre el inicio de sesión. Las cuentas usan Supabase Auth; el panel comprueba el permiso mediante la función RPC `es_juez`.
 

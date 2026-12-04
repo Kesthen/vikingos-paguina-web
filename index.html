@@ -92,35 +92,39 @@
 </div>
 
 <section id="hero">
+  <div class="hero-slides" id="heroSlides" aria-hidden="true"></div>
   <div class="hero-texture"></div>
   <div class="hero-glow"></div>
   <div class="hero-vignette"></div>
-  <div class="hero-content">
+  <button type="button" class="hero-nav-btn prev" onclick="heroNav(-1)" aria-label="Imagen anterior">&#8249;</button>
+  <button type="button" class="hero-nav-btn next" onclick="heroNav(1)" aria-label="Siguiente imagen">&#8250;</button>
+  <div class="hero-content" id="heroContent">
     <div class="hero-eyebrow">
       <div class="eyebrow-line"></div>
-      <span class="eyebrow-text">Sexta Edición &middot; 2027</span>
+      <span class="eyebrow-text" id="heroEyebrow">Sexta Edición &middot; 2027</span>
       <div class="eyebrow-line"></div>
     </div>
-    <h1 class="hero-title">
+    <h1 class="hero-title" id="heroTitle">
       <span class="outline">VIKINGOS</span><br/>CLASSIC
     </h1>
-    <p class="hero-sub">Fisicoculturismo &amp; Fitness</p>
+    <p class="hero-sub" id="heroSub">Fisicoculturismo &amp; Fitness</p>
     <div class="hero-rule">
       <div class="hero-rule-line"></div>
       <div class="hero-rule-diamond"></div>
       <div class="hero-rule-line"></div>
     </div>
-    <p class="hero-slogan">"Al mejor estilo vikingo"</p>
-    <div class="hero-datebar">
-      <div class="hd-cell a">5 de Junio</div>
-      <div class="hd-cell b">2027</div>
-      <div class="hd-cell c">Cajicá, Colombia</div>
+    <p class="hero-slogan" id="heroSlogan">"Al mejor estilo vikingo"</p>
+    <div class="hero-datebar" id="heroDatebar">
+      <div class="hd-cell a" id="heroCellA">5 de Junio</div>
+      <div class="hd-cell b" id="heroCellB">2027</div>
+      <div class="hd-cell c" id="heroCellC">Cajicá, Colombia</div>
     </div>
     <div class="hero-btns">
-      <a href="#inscripcion" onclick="event.preventDefault(); abrirInscripcion();" class="btn-fill">Inscribete ahora</a>
-      <a href="#evento" class="btn-outline">Ver detalles</a>
+      <a href="#inscripcion" id="heroBtnPrimary" onclick="event.preventDefault(); abrirInscripcion();" class="btn-fill">Inscríbete ahora</a>
+      <a href="#evento" id="heroBtnSecondary" class="btn-outline">Ver detalles</a>
     </div>
   </div>
+  <div class="hero-dots" id="heroDots" aria-label="Selector de portada"></div>
   <div class="hero-scroll">
     <span class="scroll-label">Scroll</span>
     <div class="scroll-track"></div>
@@ -149,95 +153,197 @@
       <h2 class="s-title">El <em>Evento</em></h2>
       <div class="s-rule"><div class="s-rule-line"></div><div class="s-rule-dot"></div><div class="s-rule-line"></div></div>
     </div>
-    <div class="evento-layout">
-      <div class="info-stack reveal">
-        <div class="info-row">
-          <div class="ir-icon">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </div>
-          <div>
-            <div class="ir-label">Fecha</div>
-            <div class="ir-value">5 de Junio, 2027</div>
-            <div class="ir-sub">Sábado</div>
-          </div>
-        </div>
-        <div class="info-row">
-          <div class="ir-icon">
-            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div>
-            <div class="ir-label">Lugar</div>
-            <div class="ir-value">Cajicá, Cundinamarca</div>
-            <div class="ir-sub">Sede por confirmar &middot; Colombia</div>
-          </div>
-        </div>
-        <div class="info-row">
-          <div class="ir-icon">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div>
-            <div class="ir-label">Inicio del espectáculo</div>
-            <div class="ir-value">Sábado 5 de Junio, 2027</div>
-            <div class="ir-sub">Horarios oficiales de pesaje y tarima por confirmar</div>
-          </div>
-        </div>
-        <div class="info-row">
-          <div class="ir-icon">
-            <svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-          </div>
-          <div>
-            <div class="ir-label">Entrada acompanantes</div>
-            <div class="ir-value">$50.000 COP</div>
-            <div class="ir-sub">Disponible en taquilla el dia del evento</div>
+    <div class="evento-switcher reveal">
+      <button type="button" class="ev-tab active" data-ev-slide="0" onclick="goEventoSlide(0)">
+        <span class="ev-tab-dot upcoming"></span>
+        Próximo Evento &middot; Cajicá 2027
+      </button>
+      <button type="button" class="ev-tab" data-ev-slide="1" onclick="goEventoSlide(1)">
+        <span class="ev-tab-dot done"></span>
+        Evento Anterior &middot; Bogotá 2026 <span class="ev-tab-tag">Realizado</span>
+      </button>
+    </div>
+
+    <div class="evento-carousel" id="eventoCarousel">
+      <!-- Slide 0: Próximo Evento (Cajicá 2027) -->
+      <div class="evento-slide active" data-ev-index="0">
+        <div class="evento-card-wrap">
+          <div class="evento-ribbon upcoming"><span>PRÓXIMO EVENTO</span></div>
+          <div class="evento-layout">
+            <div class="info-stack">
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Fecha</div>
+                  <div class="ir-value">5 de Junio, 2027</div>
+                  <div class="ir-sub">Sábado &middot; VI Edición</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Lugar</div>
+                  <div class="ir-value">Cajicá, Cundinamarca</div>
+                  <div class="ir-sub">Sede por confirmar &middot; Colombia</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Inicio del espectáculo</div>
+                  <div class="ir-value">Sábado 5 de Junio, 2027</div>
+                  <div class="ir-sub">Horarios oficiales de pesaje y tarima por confirmar</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><path d="M20 12V22H4V12"/><path d="M22 7H2v5h20V7z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Entrada acompañantes</div>
+                  <div class="ir-value">$50.000 COP</div>
+                  <div class="ir-sub">Disponible en taquilla el día del evento</div>
+                </div>
+              </div>
+            </div>
+            <div class="schedule-panel">
+              <div class="sp-head">Cronograma Oficial &middot; Cajicá 2027</div>
+              <div class="sch-items-wrap">
+                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; border-left: 2px solid var(--gold); padding-left: 0.5rem;">
+                  Sábado 5 de Junio de 2027
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot" style="background:var(--gold);"></div>
+                  <div>
+                    <div class="sch-hora">Pesaje y Registro</div>
+                    <div class="sch-desc">Registro y Pesaje Oficial</div>
+                    <div class="sch-sub">Horario por confirmar. Presentación obligatoria de todos los atletas inscritos.</div>
+                  </div>
+                </div>
+                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-top:2rem; margin-bottom:1rem; border-left: 2px solid var(--red); padding-left: 0.5rem;">
+                  Competencia y Finales
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot"></div>
+                  <div>
+                    <div class="sch-hora">5 de Junio, 2027</div>
+                    <div class="sch-desc">Inicio del Campeonato y Finales</div>
+                    <div class="sch-sub">Inicio de competencias para todas las categorías oficiales.</div>
+                  </div>
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot"></div>
+                  <div>
+                    <div class="sch-hora">Espectáculo</div>
+                    <div class="sch-desc">Rondas de Poses y Coreografías</div>
+                    <div class="sch-sub">Cuartos de giro, poses reglamentarias y rutinas individuales.</div>
+                  </div>
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot"></div>
+                  <div>
+                    <div class="sch-hora">Premiación</div>
+                    <div class="sch-desc">Coronación de Campeones</div>
+                    <div class="sch-sub">Entrega de productos de patrocinadores, medallas y trofeos a los absolutos avanzados.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <div class="schedule-panel reveal reveal-delay-1">
-        <div class="sp-head">Cronograma Oficial</div>
-        <div class="sch-items-wrap">
-          <!-- Día del Evento -->
-          <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; border-left: 2px solid var(--gold); padding-left: 0.5rem;">
-            Sábado 5 de Junio de 2027
-          </div>
-          <div class="sch-item">
-            <div class="sch-dot" style="background:var(--gold);"></div>
-            <div>
-              <div class="sch-hora">Pesaje y Registro</div>
-              <div class="sch-desc">Registro y Pesaje Oficial</div>
-              <div class="sch-sub">Horario por confirmar. Presentación obligatoria de todos los atletas inscritos.</div>
+
+      <!-- Slide 1: Evento Anterior (Bogotá 2026 - Realizado) -->
+      <div class="evento-slide" data-ev-index="1">
+        <div class="evento-card-wrap is-done">
+          <div class="evento-ribbon realizado"><span>REALIZADO</span></div>
+          <div class="evento-layout">
+            <div class="info-stack">
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Fecha (Edición Anterior)</div>
+                  <div class="ir-value">17 y 18 de Octubre, 2026</div>
+                  <div class="ir-sub">Sábado y Domingo &middot; V Edición</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Lugar</div>
+                  <div class="ir-value">Teatro Crisanto Luque</div>
+                  <div class="ir-sub">Calle 20 # 9 - 45 &middot; Bogotá D.C.</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Horario que se realizó</div>
+                  <div class="ir-value">11:00 AM (18-Oct-2026)</div>
+                  <div class="ir-sub">Registro y pesaje: Sábado 17-Oct de 1:00 PM &mdash; 5:00 PM</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Estado</div>
+                  <div class="ir-value">Evento Realizado con Éxito</div>
+                  <div class="ir-sub">Revive los mejores momentos en nuestra galería oficial.</div>
+                </div>
+              </div>
             </div>
-          </div>
-          
-          <!-- Competencia -->
-          <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-top:2rem; margin-bottom:1rem; border-left: 2px solid var(--red); padding-left: 0.5rem;">
-            Competencia y Finales
-          </div>
-          <div class="sch-item">
-            <div class="sch-dot"></div>
-            <div>
-              <div class="sch-hora">5 de Junio, 2027</div>
-              <div class="sch-desc">Inicio del Campeonato y Finales</div>
-              <div class="sch-sub">Inicio de competencias para todas las categorías oficiales.</div>
-            </div>
-          </div>
-          <div class="sch-item">
-            <div class="sch-dot"></div>
-            <div>
-              <div class="sch-hora">Espectáculo</div>
-              <div class="sch-desc">Rondas de Poses y Coreografías</div>
-              <div class="sch-sub">Cuartos de giro, poses reglamentarias y rutinas individuales.</div>
-            </div>
-          </div>
-          <div class="sch-item">
-            <div class="sch-dot"></div>
-            <div>
-              <div class="sch-hora">Premiación</div>
-              <div class="sch-desc">Coronación de Campeones</div>
-              <div class="sch-sub">Entrega de productos de patrocinadores, medallas y trofeos a los absolutos avanzados.</div>
+            <div class="schedule-panel">
+              <div class="sp-head">Resumen V Edición &middot; Bogotá 2026</div>
+              <div class="sch-items-wrap">
+                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; border-left: 2px solid var(--gold); padding-left: 0.5rem;">
+                  Sábado 17 de Octubre, 2026
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot" style="background:var(--gold);"></div>
+                  <div>
+                    <div class="sch-hora">1:00 PM &mdash; 5:00 PM</div>
+                    <div class="sch-desc">Registro y Pesaje Oficial</div>
+                    <div class="sch-sub">Validación de categorías, estatura y peso en Bogotá D.C.</div>
+                  </div>
+                </div>
+                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-top:2rem; margin-bottom:1rem; border-left: 2px solid var(--red); padding-left: 0.5rem;">
+                  Domingo 18 de Octubre, 2026
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot"></div>
+                  <div>
+                    <div class="sch-hora">11:00 AM</div>
+                    <div class="sch-desc">Campeonato, Finales y Absolutos</div>
+                    <div class="sch-sub">Jornada completa en el Teatro Crisanto Luque.</div>
+                  </div>
+                </div>
+                <div style="margin-top:1.5rem;">
+                  <a href="#galeria" class="btn-outline" style="padding:.7rem 1.6rem;font-size:.65rem;">Ver galería de fotos y videos</a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </div>
+
+    <div class="evento-dots" id="eventoDots">
+      <button type="button" class="ev-dot active" onclick="goEventoSlide(0)" aria-label="Ver próximo evento"></button>
+      <button type="button" class="ev-dot" onclick="goEventoSlide(1)" aria-label="Ver evento anterior"></button>
     </div>
   </div>
 </section>
@@ -459,7 +565,7 @@
         <p style="margin-top:2rem;">¿Listo para demostrar tu fortaleza en el escenario? Las inscripciones para la sexta edición del Vikingos Classic están abiertas. Completa el formulario oficial y asegura tu lugar.</p>
         <div class="price-card" style="flex-direction: column; align-items: flex-start; gap: 1rem;">
           <div class="price-row" style="display: flex; align-items: center; gap: 1.5rem; width: 100%;">
-            <div class="price-num" style="font-size: 1.8rem;">$280.000</div>
+            <div class="price-num" style="font-size: 1.8rem;">$300.000</div>
             <div>
               <div class="price-info-label">Pre-Inscripción</div>
               <div class="price-info-desc">Válido para pagos anticipados.</div>
@@ -467,7 +573,7 @@
           </div>
           <div style="width: 100%; height: 1px; background: rgba(201,168,76,.15); margin: 0.2rem 0;"></div>
           <div class="price-row" style="display: flex; align-items: center; gap: 1.5rem; width: 100%;">
-            <div class="price-num" style="font-size: 1.8rem; color: rgba(255,255,255,0.7);">$300.000</div>
+            <div class="price-num" style="font-size: 1.8rem; color: rgba(255,255,255,0.7);">$330.000</div>
             <div>
               <div class="price-info-label" style="color: rgba(255,255,255,0.5);">Inscripción Ordinaria</div>
               <div class="price-info-desc">Precio regular en el pesaje del evento.</div>
@@ -761,7 +867,7 @@
               <div>
                 <h4> Inscripción y Pagos</h4>
                 <ul>
-                  <li>Valor de inscripción: <strong>$280.000 COP</strong> (Pre-inscripción anticipada) / <strong>$300.000 COP</strong> (Ordinaria en pesaje), por categoría.</li>
+                  <li>Valor de inscripción: <strong>$300.000 COP</strong> (Pre-inscripción anticipada) / <strong>$330.000 COP</strong> (Ordinaria en pesaje), por categoría.</li>
                   <li>El valor no es reembolsable ni transferible bajo ninguna circunstancia.</li>
                   <li>Adjunta el comprobante legible (captura o PDF) en este formulario.</li>
                 </ul>

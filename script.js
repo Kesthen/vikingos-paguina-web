@@ -1278,8 +1278,8 @@ function actualizarDashboardFinanciero(competidores, conteo) {
   const statOnline = document.getElementById('statOnlinePendientes');
   if (!statTotal || !statEnSitio || !statRecaudado) return;
 
-  const COSTO_PREINSCRIPCION = 280000;
-  const COSTO_ORDINARIA = 300000;
+  const COSTO_PREINSCRIPCION = 300000;
+  const COSTO_ORDINARIA = 330000;
   let totalEnSitio = 0;
   let totalRecaudado = 0;
   let onlinePendientes = 0;

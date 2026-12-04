@@ -196,6 +196,183 @@ document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') lbClose();
 });
 
+/* =============================================================
+   HERO ROTATIVO (IMÁGENES E INFORMACIÓN)
+   Para agregar o cambiar imágenes, edita este arreglo:
+   ============================================================= */
+const HERO_SLIDES = [
+  {
+    image: 'assets/viking.png',
+    eyebrow: 'Sexta Edición · 2027',
+    titleHtml: '<span class="outline">VIKINGOS</span><br/>CLASSIC',
+    sub: 'Fisicoculturismo & Fitness',
+    slogan: '"Al mejor estilo vikingo"',
+    cells: ['5 de Junio', '2027', 'Cajicá, Colombia'],
+    primaryText: 'Inscríbete ahora',
+    primaryAction: () => { if (typeof abrirInscripcion === 'function') abrirInscripcion(); },
+    secondaryText: 'Ver detalles',
+    secondaryHref: '#evento'
+  },
+  {
+    image: 'galeria/gal_01.jpeg',
+    eyebrow: 'Pre-Inscripción Abierta · Cajicá 2027',
+    titleHtml: '<span class="outline">ASEGURA</span><br/>TU LUGAR',
+    sub: 'Pre-inscripción $300.000 · Ordinaria $330.000',
+    slogan: '"Forja tu leyenda en la tarima"',
+    cells: ['9 Categorías', '6 Divisiones', 'Cajicá 2027'],
+    primaryText: 'Inscríbete ahora',
+    primaryAction: () => { if (typeof abrirInscripcion === 'function') abrirInscripcion(); },
+    secondaryText: 'Ver categorías',
+    secondaryHref: '#categorias'
+  },
+  {
+    image: 'galeria/gal_02.jpeg',
+    eyebrow: 'Edición Anterior · Bogotá 2026 (Realizado)',
+    titleHtml: '<span class="outline">LEGADO</span><br/>VIKINGO',
+    sub: 'Resumen V Edición · 17 y 18 de Octubre',
+    slogan: '"El verdadero espíritu vikingo no muere, evoluciona"',
+    cells: ['17–18 Oct 2026', 'Realizado', 'Teatro Crisanto Luque'],
+    primaryText: 'Ver galería',
+    primaryHref: '#galeria',
+    secondaryText: 'Próximo evento',
+    secondaryHref: '#evento'
+  }
+];
+
+let heroIndex = 0;
+let heroTimer = null;
+
+function initHeroSlider() {
+  const slidesEl = document.getElementById('heroSlides');
+  const dotsEl = document.getElementById('heroDots');
+  if (!slidesEl || !dotsEl || !HERO_SLIDES.length) return;
+
+  slidesEl.innerHTML = HERO_SLIDES.map((s, i) =>
+    `<div class="hero-slide${i === 0 ? ' active' : ''}" style="background-image:url('${s.image}')"></div>`
+  ).join('');
+
+  dotsEl.innerHTML = HERO_SLIDES.map((_, i) =>
+    `<button type="button" class="hero-dot${i === 0 ? ' active' : ''}" onclick="goHeroSlide(${i})" aria-label="Ir a diapositiva ${i + 1}"></button>`
+  ).join('');
+
+  const heroEl = document.getElementById('hero');
+  if (heroEl) {
+    heroEl.addEventListener('mouseenter', stopHeroTimer);
+    heroEl.addEventListener('mouseleave', startHeroTimer);
+  }
+  startHeroTimer();
+}
+
+function renderHeroSlide(idx) {
+  const slide = HERO_SLIDES[idx];
+  const bgSlides = document.querySelectorAll('#heroSlides .hero-slide');
+  const dots = document.querySelectorAll('#heroDots .hero-dot');
+  bgSlides.forEach((el, i) => el.classList.toggle('active', i === idx));
+  dots.forEach((el, i) => el.classList.toggle('active', i === idx));
+
+  const content = document.getElementById('heroContent');
+  if (!content || !slide) return;
+  content.classList.add('is-fading');
+  setTimeout(() => {
+    const eyebrow = document.getElementById('heroEyebrow');
+    const title = document.getElementById('heroTitle');
+    const sub = document.getElementById('heroSub');
+    const slogan = document.getElementById('heroSlogan');
+    const cA = document.getElementById('heroCellA');
+    const cB = document.getElementById('heroCellB');
+    const cC = document.getElementById('heroCellC');
+    const btnP = document.getElementById('heroBtnPrimary');
+    const btnS = document.getElementById('heroBtnSecondary');
+
+    if (eyebrow) eyebrow.textContent = slide.eyebrow;
+    if (title) title.innerHTML = slide.titleHtml;
+    if (sub) sub.textContent = slide.sub;
+    if (slogan) slogan.textContent = slide.slogan;
+    if (cA) cA.textContent = slide.cells[0] || '';
+    if (cB) cB.textContent = slide.cells[1] || '';
+    if (cC) cC.textContent = slide.cells[2] || '';
+    if (btnP) {
+      btnP.textContent = slide.primaryText;
+      btnP.href = slide.primaryHref || '#inscripcion';
+      btnP.onclick = slide.primaryAction
+        ? (e) => { e.preventDefault(); slide.primaryAction(); }
+        : null;
+    }
+    if (btnS) {
+      btnS.textContent = slide.secondaryText;
+      btnS.href = slide.secondaryHref || '#evento';
+    }
+    content.classList.remove('is-fading');
+  }, 220);
+}
+
+function goHeroSlide(idx) {
+  heroIndex = ((idx % HERO_SLIDES.length) + HERO_SLIDES.length) % HERO_SLIDES.length;
+  renderHeroSlide(heroIndex);
+  startHeroTimer();
+}
+
+function heroNav(dir) {
+  goHeroSlide(heroIndex + dir);
+}
+
+function startHeroTimer() {
+  stopHeroTimer();
+  heroTimer = setInterval(() => {
+    heroIndex = (heroIndex + 1) % HERO_SLIDES.length;
+    renderHeroSlide(heroIndex);
+  }, 6500);
+}
+
+function stopHeroTimer() {
+  if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
+}
+
+initHeroSlider();
+
+/* =============================================================
+   CARRUSEL DE SECCIÓN "EL EVENTO" (Próximo Cajicá / Anterior Bogotá)
+   ============================================================= */
+let eventoIndex = 0;
+let eventoTimer = null;
+
+function goEventoSlide(idx) {
+  const slides = document.querySelectorAll('#eventoCarousel .evento-slide');
+  const tabs = document.querySelectorAll('#evento .ev-tab');
+  const dots = document.querySelectorAll('#eventoDots .ev-dot');
+  if (!slides.length) return;
+
+  eventoIndex = ((idx % slides.length) + slides.length) % slides.length;
+  slides.forEach((s, i) => s.classList.toggle('active', i === eventoIndex));
+  tabs.forEach((t, i) => t.classList.toggle('active', i === eventoIndex));
+  dots.forEach((d, i) => d.classList.toggle('active', i === eventoIndex));
+  startEventoTimer();
+}
+
+function startEventoTimer() {
+  stopEventoTimer();
+  eventoTimer = setInterval(() => {
+    const slides = document.querySelectorAll('#eventoCarousel .evento-slide');
+    if (!slides.length) return;
+    eventoIndex = (eventoIndex + 1) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle('active', i === eventoIndex));
+    document.querySelectorAll('#evento .ev-tab').forEach((t, i) => t.classList.toggle('active', i === eventoIndex));
+    document.querySelectorAll('#eventoDots .ev-dot').forEach((d, i) => d.classList.toggle('active', i === eventoIndex));
+  }, 8500);
+}
+
+function stopEventoTimer() {
+  if (eventoTimer) { clearInterval(eventoTimer); eventoTimer = null; }
+}
+
+(function initEventoCarousel() {
+  const eventoSection = document.getElementById('evento');
+  if (!eventoSection) return;
+  eventoSection.addEventListener('mouseenter', stopEventoTimer);
+  eventoSection.addEventListener('mouseleave', startEventoTimer);
+  startEventoTimer();
+})();
+
 window.addEventListener('scroll',()=>{
   document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
 });
