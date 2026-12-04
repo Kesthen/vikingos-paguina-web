@@ -154,20 +154,105 @@
       <div class="s-rule"><div class="s-rule-line"></div><div class="s-rule-dot"></div><div class="s-rule-line"></div></div>
     </div>
     <div class="evento-switcher reveal">
-      <button type="button" class="ev-tab active" data-ev-slide="0" onclick="goEventoSlide(0)">
-        <span class="ev-tab-dot upcoming"></span>
-        Próximo Evento &middot; Cajicá 2027
-      </button>
-      <button type="button" class="ev-tab" data-ev-slide="1" onclick="goEventoSlide(1)">
+      <button type="button" class="ev-tab" data-ev-slide="0" onclick="goEventoSlide(0)">
         <span class="ev-tab-dot done"></span>
-        Evento Anterior &middot; Bogotá 2026 <span class="ev-tab-tag">Realizado</span>
+        Bogotá &middot; Oct 2026 <span class="ev-tab-tag">Realizado</span>
+      </button>
+      <button type="button" class="ev-tab featured active" data-ev-slide="1" onclick="goEventoSlide(1)">
+        <span class="ev-tab-dot upcoming"></span>
+        Próximo Evento &middot; Cajicá (5 Jun 2027)
+      </button>
+      <button type="button" class="ev-tab" data-ev-slide="2" onclick="goEventoSlide(2)">
+        <span class="ev-tab-dot next"></span>
+        Siguiente &middot; Bogotá (17 Oct 2027)
       </button>
     </div>
 
     <div class="evento-carousel" id="eventoCarousel">
-      <!-- Slide 0: Próximo Evento (Cajicá 2027) -->
-      <div class="evento-slide active" data-ev-index="0">
-        <div class="evento-card-wrap">
+      <!-- Slide 0 (Izquierda): Evento Anterior (Bogotá 2026 - Realizado) -->
+      <div class="evento-slide" data-ev-index="0">
+        <div class="evento-card-wrap is-done">
+          <div class="evento-ribbon realizado"><span>REALIZADO</span></div>
+          <div class="evento-layout">
+            <div class="info-stack">
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Fecha (Edición Anterior)</div>
+                  <div class="ir-value">17 y 18 de Octubre, 2026</div>
+                  <div class="ir-sub">Sábado y Domingo &middot; V Edición</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Lugar</div>
+                  <div class="ir-value">Teatro Crisanto Luque</div>
+                  <div class="ir-sub">Calle 20 # 9 - 45 &middot; Bogotá D.C.</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Horario que se realizó</div>
+                  <div class="ir-value">11:00 AM (18-Oct-2026)</div>
+                  <div class="ir-sub">Registro y pesaje: Sábado 17-Oct de 1:00 PM &mdash; 5:00 PM</div>
+                </div>
+              </div>
+              <div class="info-row">
+                <div class="ir-icon">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div>
+                  <div class="ir-label">Estado</div>
+                  <div class="ir-value">Evento Realizado con Éxito</div>
+                  <div class="ir-sub">Revive los mejores momentos en nuestra galería oficial.</div>
+                </div>
+              </div>
+            </div>
+            <div class="schedule-panel">
+              <div class="sp-head">Resumen V Edición &middot; Bogotá 2026</div>
+              <div class="sch-items-wrap">
+                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; border-left: 2px solid var(--gold); padding-left: 0.5rem;">
+                  Sábado 17 de Octubre, 2026
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot" style="background:var(--gold);"></div>
+                  <div>
+                    <div class="sch-hora">1:00 PM &mdash; 5:00 PM</div>
+                    <div class="sch-desc">Registro y Pesaje Oficial</div>
+                    <div class="sch-sub">Validación de categorías, estatura y peso en Bogotá D.C.</div>
+                  </div>
+                </div>
+                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-top:2rem; margin-bottom:1rem; border-left: 2px solid var(--red); padding-left: 0.5rem;">
+                  Domingo 18 de Octubre, 2026
+                </div>
+                <div class="sch-item">
+                  <div class="sch-dot"></div>
+                  <div>
+                    <div class="sch-hora">11:00 AM</div>
+                    <div class="sch-desc">Campeonato, Finales y Absolutos</div>
+                    <div class="sch-sub">Jornada completa en el Teatro Crisanto Luque.</div>
+                  </div>
+                </div>
+                <div style="margin-top:1.5rem;">
+                  <a href="#galeria" class="btn-outline" style="padding:.7rem 1.6rem;font-size:.65rem;">Ver galería de fotos y videos</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 1 (Centro - Destacado): Próximo Evento (Cajicá 2027) -->
+      <div class="evento-slide active" data-ev-index="1">
+        <div class="evento-card-wrap is-featured">
           <div class="evento-ribbon upcoming"><span>PRÓXIMO EVENTO</span></div>
           <div class="evento-layout">
             <div class="info-stack">
@@ -259,10 +344,10 @@
         </div>
       </div>
 
-      <!-- Slide 1: Evento Anterior (Bogotá 2026 - Realizado) -->
-      <div class="evento-slide" data-ev-index="1">
-        <div class="evento-card-wrap is-done">
-          <div class="evento-ribbon realizado"><span>REALIZADO</span></div>
+      <!-- Slide 2 (Derecha): Siguiente Evento (Bogotá 17 de Octubre 2027) -->
+      <div class="evento-slide" data-ev-index="2">
+        <div class="evento-card-wrap is-next">
+          <div class="evento-ribbon siguiente"><span>SIGUIENTE</span></div>
           <div class="evento-layout">
             <div class="info-stack">
               <div class="info-row">
@@ -270,9 +355,9 @@
                   <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 </div>
                 <div>
-                  <div class="ir-label">Fecha (Edición Anterior)</div>
-                  <div class="ir-value">17 y 18 de Octubre, 2026</div>
-                  <div class="ir-sub">Sábado y Domingo &middot; V Edición</div>
+                  <div class="ir-label">Fecha (Siguiente Evento)</div>
+                  <div class="ir-value">17 de Octubre, 2027</div>
+                  <div class="ir-sub">Edición Bogotá &middot; Próximamente</div>
                 </div>
               </div>
               <div class="info-row">
@@ -281,8 +366,8 @@
                 </div>
                 <div>
                   <div class="ir-label">Lugar</div>
-                  <div class="ir-value">Teatro Crisanto Luque</div>
-                  <div class="ir-sub">Calle 20 # 9 - 45 &middot; Bogotá D.C.</div>
+                  <div class="ir-value">Bogotá D.C., Colombia</div>
+                  <div class="ir-sub">Sede oficial por confirmar</div>
                 </div>
               </div>
               <div class="info-row">
@@ -290,49 +375,33 @@
                   <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 </div>
                 <div>
-                  <div class="ir-label">Horario que se realizó</div>
-                  <div class="ir-value">11:00 AM (18-Oct-2026)</div>
-                  <div class="ir-sub">Registro y pesaje: Sábado 17-Oct de 1:00 PM &mdash; 5:00 PM</div>
-                </div>
-              </div>
-              <div class="info-row">
-                <div class="ir-icon">
-                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
-                </div>
-                <div>
-                  <div class="ir-label">Estado</div>
-                  <div class="ir-value">Evento Realizado con Éxito</div>
-                  <div class="ir-sub">Revive los mejores momentos en nuestra galería oficial.</div>
+                  <div class="ir-label">Horarios</div>
+                  <div class="ir-value">Por confirmar</div>
+                  <div class="ir-sub">Información completa de pesaje y competencia próximamente.</div>
                 </div>
               </div>
             </div>
             <div class="schedule-panel">
-              <div class="sp-head">Resumen V Edición &middot; Bogotá 2026</div>
+              <div class="sp-head">Próxima Parada &middot; Bogotá 2027</div>
               <div class="sch-items-wrap">
                 <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; border-left: 2px solid var(--gold); padding-left: 0.5rem;">
-                  Sábado 17 de Octubre, 2026
+                  17 de Octubre de 2027
                 </div>
                 <div class="sch-item">
                   <div class="sch-dot" style="background:var(--gold);"></div>
                   <div>
-                    <div class="sch-hora">1:00 PM &mdash; 5:00 PM</div>
-                    <div class="sch-desc">Registro y Pesaje Oficial</div>
-                    <div class="sch-sub">Validación de categorías, estatura y peso en Bogotá D.C.</div>
+                    <div class="sch-hora">Bogotá D.C.</div>
+                    <div class="sch-desc">Regreso a la Capital</div>
+                    <div class="sch-sub">Después de Cajicá (5 de Junio), Vikingos Classic vuelve a Bogotá el 17 de Octubre de 2027.</div>
                   </div>
-                </div>
-                <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-top:2rem; margin-bottom:1rem; border-left: 2px solid var(--red); padding-left: 0.5rem;">
-                  Domingo 18 de Octubre, 2026
                 </div>
                 <div class="sch-item">
                   <div class="sch-dot"></div>
                   <div>
-                    <div class="sch-hora">11:00 AM</div>
-                    <div class="sch-desc">Campeonato, Finales y Absolutos</div>
-                    <div class="sch-sub">Jornada completa en el Teatro Crisanto Luque.</div>
+                    <div class="sch-hora">Anuncio Oficial</div>
+                    <div class="sch-desc">Sede, categorías y apertura de inscripciones</div>
+                    <div class="sch-sub">Síguenos en Instagram para enterarte primero de todas las novedades.</div>
                   </div>
-                </div>
-                <div style="margin-top:1.5rem;">
-                  <a href="#galeria" class="btn-outline" style="padding:.7rem 1.6rem;font-size:.65rem;">Ver galería de fotos y videos</a>
                 </div>
               </div>
             </div>
@@ -342,8 +411,9 @@
     </div>
 
     <div class="evento-dots" id="eventoDots">
-      <button type="button" class="ev-dot active" onclick="goEventoSlide(0)" aria-label="Ver próximo evento"></button>
-      <button type="button" class="ev-dot" onclick="goEventoSlide(1)" aria-label="Ver evento anterior"></button>
+      <button type="button" class="ev-dot" onclick="goEventoSlide(0)" aria-label="Ver evento anterior en Bogotá"></button>
+      <button type="button" class="ev-dot active" onclick="goEventoSlide(1)" aria-label="Ver próximo evento en Cajicá"></button>
+      <button type="button" class="ev-dot" onclick="goEventoSlide(2)" aria-label="Ver siguiente evento en Bogotá"></button>
     </div>
   </div>
 </section>

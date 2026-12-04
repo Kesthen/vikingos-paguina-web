@@ -9,15 +9,15 @@ function togglePromoVideo() {
     overlay.classList.remove('hidden');
   }
 }
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', function () {
   const video = document.getElementById('promoVideo');
   const overlay = document.getElementById('vpOverlay');
   if (video) {
-    video.addEventListener('ended', function() {
+    video.addEventListener('ended', function () {
       overlay.classList.remove('hidden');
       video.currentTime = 0;
     });
-    video.addEventListener('click', function() {
+    video.addEventListener('click', function () {
       if (!video.paused) {
         video.pause();
         overlay.classList.remove('hidden');
@@ -29,9 +29,9 @@ document.addEventListener('DOMContentLoaded', function() {
 /* ---- Copiar métodos de pago al portapapeles ---- */
 function copyToClipboard(text, element) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() {
+    navigator.clipboard.writeText(text).then(function () {
       showTooltipCopied(element);
-    }).catch(function(err) {
+    }).catch(function (err) {
       fallbackCopyToClipboard(text, element);
     });
   } else {
@@ -69,7 +69,7 @@ function showTooltipCopied(element) {
     tooltip.textContent = '¡Copiado!';
     tooltip.style.opacity = '1';
     tooltip.style.color = 'var(--gold-light)';
-    setTimeout(function() {
+    setTimeout(function () {
       tooltip.textContent = originalText;
       tooltip.style.opacity = '';
       tooltip.style.color = '';
@@ -99,7 +99,7 @@ function showTooltipCopied(element) {
 // │  3. Cambia TOTAL_VIDEOS al nuevo número total           │
 // └─────────────────────────────────────────────────────────┘
 
-var TOTAL_FOTOS  = 26;   // ← Cambia este número para más fotos
+var TOTAL_FOTOS = 26;   // ← Cambia este número para más fotos
 var TOTAL_VIDEOS = 6;    // ← Cambia este número para más videos
 
 // =============================================================
@@ -117,9 +117,9 @@ for (var f = 1; f <= TOTAL_FOTOS; f++) {
 (function buildFotoGrid() {
   var grid = document.getElementById('gal-fotos');
   var zoom = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-  grid.innerHTML = lbImages.map(function(src, i) {
+  grid.innerHTML = lbImages.map(function (src, i) {
     return '<div class="gal-item" onclick="lbOpen(' + i + ')">' +
-      '<img src="' + src + '" alt="Vikingos Classic foto ' + (i+1) + '" loading="lazy"/>' +
+      '<img src="' + src + '" alt="Vikingos Classic foto ' + (i + 1) + '" loading="lazy"/>' +
       '<div class="gal-item-cap"><span>Vikingos Classic</span></div>' +
       '<div class="gal-zoom-icon">' + zoom + '</div>' +
       '</div>';
@@ -167,7 +167,7 @@ var lbIdx = 0;
 function lbOpen(i) {
   lbIdx = i;
   document.getElementById('lb-img').src = lbImages[lbIdx];
-  document.getElementById('lb-counter').textContent = (lbIdx+1) + ' / ' + lbImages.length;
+  document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbImages.length;
   document.getElementById('gal-lightbox').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -179,17 +179,17 @@ function lbNav(dir) {
   lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length;
   var img = document.getElementById('lb-img');
   img.style.opacity = '0';
-  setTimeout(function(){
+  setTimeout(function () {
     img.src = lbImages[lbIdx];
-    document.getElementById('lb-counter').textContent = (lbIdx+1) + ' / ' + lbImages.length;
+    document.getElementById('lb-counter').textContent = (lbIdx + 1) + ' / ' + lbImages.length;
     img.style.transition = 'opacity .25s';
     img.style.opacity = '1';
   }, 150);
 }
-document.getElementById('gal-lightbox').addEventListener('click', function(e) {
+document.getElementById('gal-lightbox').addEventListener('click', function (e) {
   if (e.target === this) lbClose();
 });
-document.addEventListener('keydown', function(e) {
+document.addEventListener('keydown', function (e) {
   if (!document.getElementById('gal-lightbox').classList.contains('open')) return;
   if (e.key === 'ArrowRight') lbNav(1);
   if (e.key === 'ArrowLeft') lbNav(-1);
@@ -203,6 +203,7 @@ document.addEventListener('keydown', function(e) {
 const HERO_SLIDES = [
   {
     image: 'assets/viking.png',
+    isPoster: false,
     eyebrow: 'Sexta Edición · 2027',
     titleHtml: '<span class="outline">VIKINGOS</span><br/>CLASSIC',
     sub: 'Fisicoculturismo & Fitness',
@@ -214,27 +215,11 @@ const HERO_SLIDES = [
     secondaryHref: '#evento'
   },
   {
-    image: 'galeria/gal_01.jpeg',
-    eyebrow: 'Pre-Inscripción Abierta · Cajicá 2027',
-    titleHtml: '<span class="outline">ASEGURA</span><br/>TU LUGAR',
-    sub: 'Pre-inscripción $300.000 · Ordinaria $330.000',
-    slogan: '"Forja tu leyenda en la tarima"',
-    cells: ['9 Categorías', '6 Divisiones', 'Cajicá 2027'],
+    image: 'assets/promo_natural_2027.jpg',
+    isPoster: true,
     primaryText: 'Inscríbete ahora',
     primaryAction: () => { if (typeof abrirInscripcion === 'function') abrirInscripcion(); },
-    secondaryText: 'Ver categorías',
-    secondaryHref: '#categorias'
-  },
-  {
-    image: 'galeria/gal_02.jpeg',
-    eyebrow: 'Edición Anterior · Bogotá 2026 (Realizado)',
-    titleHtml: '<span class="outline">LEGADO</span><br/>VIKINGO',
-    sub: 'Resumen V Edición · 17 y 18 de Octubre',
-    slogan: '"El verdadero espíritu vikingo no muere, evoluciona"',
-    cells: ['17–18 Oct 2026', 'Realizado', 'Teatro Crisanto Luque'],
-    primaryText: 'Ver galería',
-    primaryHref: '#galeria',
-    secondaryText: 'Próximo evento',
+    secondaryText: 'Ver eventos 2027',
     secondaryHref: '#evento'
   }
 ];
@@ -248,7 +233,7 @@ function initHeroSlider() {
   if (!slidesEl || !dotsEl || !HERO_SLIDES.length) return;
 
   slidesEl.innerHTML = HERO_SLIDES.map((s, i) =>
-    `<div class="hero-slide${i === 0 ? ' active' : ''}" style="background-image:url('${s.image}')"></div>`
+    `<div class="hero-slide${s.isPoster ? ' is-poster' : ''}${i === 0 ? ' active' : ''}" style="background-image:url('${s.image}')"></div>`
   ).join('');
 
   dotsEl.innerHTML = HERO_SLIDES.map((_, i) =>
@@ -270,10 +255,12 @@ function renderHeroSlide(idx) {
   bgSlides.forEach((el, i) => el.classList.toggle('active', i === idx));
   dots.forEach((el, i) => el.classList.toggle('active', i === idx));
 
+  const heroEl = document.getElementById('hero');
   const content = document.getElementById('heroContent');
   if (!content || !slide) return;
   content.classList.add('is-fading');
   setTimeout(() => {
+    if (heroEl) heroEl.classList.toggle('poster-mode', !!slide.isPoster);
     const eyebrow = document.getElementById('heroEyebrow');
     const title = document.getElementById('heroTitle');
     const sub = document.getElementById('heroSub');
@@ -284,13 +271,15 @@ function renderHeroSlide(idx) {
     const btnP = document.getElementById('heroBtnPrimary');
     const btnS = document.getElementById('heroBtnSecondary');
 
-    if (eyebrow) eyebrow.textContent = slide.eyebrow;
-    if (title) title.innerHTML = slide.titleHtml;
-    if (sub) sub.textContent = slide.sub;
-    if (slogan) slogan.textContent = slide.slogan;
-    if (cA) cA.textContent = slide.cells[0] || '';
-    if (cB) cB.textContent = slide.cells[1] || '';
-    if (cC) cC.textContent = slide.cells[2] || '';
+    if (!slide.isPoster) {
+      if (eyebrow) eyebrow.textContent = slide.eyebrow || '';
+      if (title) title.innerHTML = slide.titleHtml || '';
+      if (sub) sub.textContent = slide.sub || '';
+      if (slogan) slogan.textContent = slide.slogan || '';
+      if (cA) cA.textContent = slide.cells?.[0] || '';
+      if (cB) cB.textContent = slide.cells?.[1] || '';
+      if (cC) cC.textContent = slide.cells?.[2] || '';
+    }
     if (btnP) {
       btnP.textContent = slide.primaryText;
       btnP.href = slide.primaryHref || '#inscripcion';
@@ -333,7 +322,7 @@ initHeroSlider();
 /* =============================================================
    CARRUSEL DE SECCIÓN "EL EVENTO" (Próximo Cajicá / Anterior Bogotá)
    ============================================================= */
-let eventoIndex = 0;
+let eventoIndex = 1;
 let eventoTimer = null;
 
 function goEventoSlide(idx) {
@@ -373,28 +362,28 @@ function stopEventoTimer() {
   startEventoTimer();
 })();
 
-window.addEventListener('scroll',()=>{
-  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
 });
-function toggleMenu(){
+function toggleMenu() {
   document.getElementById('mobileMenu').classList.toggle('open');
 }
-function tick(){
-  const target=new Date('2027-06-05T16:00:00Z');
-  const now=new Date();
-  const diff=target-now;
-  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
-  const pad=n=>String(n).padStart(2,'0');
-  document.getElementById('cd-d').textContent=pad(Math.floor(diff/86400000));
-  document.getElementById('cd-h').textContent=pad(Math.floor((diff%86400000)/3600000));
-  document.getElementById('cd-m').textContent=pad(Math.floor((diff%3600000)/60000));
-  document.getElementById('cd-s').textContent=pad(Math.floor((diff%60000)/1000));
+function tick() {
+  const target = new Date('2027-06-05T16:00:00Z');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) { ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(id => document.getElementById(id).textContent = '00'); return; }
+  const pad = n => String(n).padStart(2, '0');
+  document.getElementById('cd-d').textContent = pad(Math.floor(diff / 86400000));
+  document.getElementById('cd-h').textContent = pad(Math.floor((diff % 86400000) / 3600000));
+  document.getElementById('cd-m').textContent = pad(Math.floor((diff % 3600000) / 60000));
+  document.getElementById('cd-s').textContent = pad(Math.floor((diff % 60000) / 1000));
 }
-tick();setInterval(tick,1000);
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');obs.unobserve(e.target);}});
-},{threshold:0,rootMargin:'0px 0px 80px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+tick(); setInterval(tick, 1000);
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); obs.unobserve(e.target); } });
+}, { threshold: 0, rootMargin: '0px 0px 80px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 // Datos detallados de las categorías
 const categoryDetails = {
@@ -597,25 +586,25 @@ const categoryDetails = {
 function openCategoryModal(catId) {
   const data = categoryDetails[catId];
   if (!data) return;
-  
+
   document.getElementById('modalTitle').textContent = data.title;
   document.getElementById('modalTitle').setAttribute('data-cat-key', catId);
-  
+
   const badge = document.getElementById('modalBadge');
   badge.textContent = data.gender;
   badge.className = 'cat-modal-badge ' + data.badgeClass;
-  
+
   document.getElementById('modalDesc').textContent = data.description;
-  
+
   // Render image if exists and load it dynamically
   const imageWrap = document.getElementById('modalImageWrap');
   const modalImg = document.getElementById('modalImage');
   if (data.image) {
     // Definimos los eventos ANTES de asignar el src para asegurar que se capturen correctamente
-    modalImg.onload = function() {
+    modalImg.onload = function () {
       imageWrap.style.display = 'block';
     };
-    modalImg.onerror = function() {
+    modalImg.onerror = function () {
       imageWrap.style.display = 'none';
     };
     modalImg.src = data.image;
@@ -623,7 +612,7 @@ function openCategoryModal(catId) {
   } else {
     imageWrap.style.display = 'none';
   }
-  
+
   // Render poses list
   const posesList = document.getElementById('modalPoses');
   posesList.innerHTML = '';
@@ -632,14 +621,14 @@ function openCategoryModal(catId) {
     li.textContent = pose;
     posesList.appendChild(li);
   });
-  
+
   // Render suit info
   const suitDiv = document.getElementById('modalSuit');
   suitDiv.innerHTML = `
     <div class="cat-modal-suit-type">${data.suit.type}</div>
     <div class="cat-modal-suit-rules">${data.suit.rules}</div>
   `;
-  
+
   // Render height/weight classes if they exist
   const classesSection = document.getElementById('modalClassesSection');
   const classesDiv = document.getElementById('modalClasses');
@@ -648,12 +637,12 @@ function openCategoryModal(catId) {
     data.classes.forEach(group => {
       const groupDiv = document.createElement('div');
       groupDiv.className = 'cat-modal-class-group';
-      
+
       const title = document.createElement('div');
       title.className = 'cat-modal-class-name';
       title.textContent = group.name;
       groupDiv.appendChild(title);
-      
+
       const table = document.createElement('table');
       table.className = 'cat-modal-class-table';
       group.limits.forEach(row => {
@@ -671,7 +660,7 @@ function openCategoryModal(catId) {
   } else {
     classesSection.style.display = 'none';
   }
-  
+
   // Choreography section
   const choreoSection = document.getElementById('modalChoreographySection');
   if (data.choreography) {
@@ -680,7 +669,7 @@ function openCategoryModal(catId) {
   } else {
     choreoSection.style.display = 'none';
   }
-  
+
   const modal = document.getElementById('categoryModal');
   modal.classList.add('open');
   document.body.style.overflow = 'hidden'; // Lock background scrolling
@@ -780,23 +769,23 @@ const divisionDetails = {
 function openDivisionModal(divId) {
   const data = divisionDetails[divId];
   if (!data) return;
-  
+
   document.getElementById('modalTitle').textContent = data.title;
-  
+
   const badge = document.getElementById('modalBadge');
   badge.textContent = data.gender;
   badge.className = 'cat-modal-badge ' + data.badgeClass;
-  
+
   document.getElementById('modalDesc').textContent = data.description;
-  
+
   // Render image if exists
   const imageWrap = document.getElementById('modalImageWrap');
   const modalImg = document.getElementById('modalImage');
   if (data.image) {
-    modalImg.onload = function() {
+    modalImg.onload = function () {
       imageWrap.style.display = 'block';
     };
-    modalImg.onerror = function() {
+    modalImg.onerror = function () {
       imageWrap.style.display = 'none';
     };
     modalImg.src = data.image;
@@ -804,7 +793,7 @@ function openDivisionModal(divId) {
   } else {
     imageWrap.style.display = 'none';
   }
-  
+
   // Render rules
   const posesList = document.getElementById('modalPoses');
   posesList.innerHTML = '';
@@ -813,17 +802,17 @@ function openDivisionModal(divId) {
     li.textContent = rule;
     posesList.appendChild(li);
   });
-  
+
   // Render suit info
   const suitDiv = document.getElementById('modalSuit');
   suitDiv.innerHTML = `
     <div class="cat-modal-suit-type">${data.suit.type}</div>
     <div class="cat-modal-suit-rules">${data.suit.rules}</div>
   `;
-  
+
   // Hide choreography section for divisions
   document.getElementById('modalChoreographySection').style.display = 'none';
-  
+
   const modal = document.getElementById('categoryModal');
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
