@@ -118,11 +118,11 @@ for (var f = 1; f <= TOTAL_FOTOS; f++) {
   var grid = document.getElementById('gal-fotos');
   var zoom = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
   grid.innerHTML = lbImages.map(function (src, i) {
-    return '<div class="gal-item" onclick="lbOpen(' + i + ')">' +
+    return '<button type="button" class="gal-item" onclick="lbOpen(' + i + ')" aria-label="Ampliar foto ' + (i + 1) + ' de la galería">' +
       '<img src="' + src + '" alt="Vikingos Classic foto ' + (i + 1) + '" loading="lazy"/>' +
       '<div class="gal-item-cap"><span>Vikingos Classic</span></div>' +
-      '<div class="gal-zoom-icon">' + zoom + '</div>' +
-      '</div>';
+      '<div class="gal-zoom-icon" aria-hidden="true">' + zoom + '</div>' +
+      '</button>';
   }).join('');
   document.getElementById('count-fotos').textContent = TOTAL_FOTOS;
 })();
@@ -324,6 +324,7 @@ initHeroSlider();
    ============================================================= */
 let eventoIndex = 1;
 let eventoTimer = null;
+let eventoAutoPaused = false;
 
 function goEventoSlide(idx) {
   const slides = document.querySelectorAll('#eventoCarousel .evento-slide');
@@ -335,10 +336,22 @@ function goEventoSlide(idx) {
   slides.forEach((s, i) => s.classList.toggle('active', i === eventoIndex));
   tabs.forEach((t, i) => t.classList.toggle('active', i === eventoIndex));
   dots.forEach((d, i) => d.classList.toggle('active', i === eventoIndex));
-  startEventoTimer();
+  if (!eventoAutoPaused) startEventoTimer();
+}
+
+function toggleEventoAuto() {
+  eventoAutoPaused = !eventoAutoPaused;
+  const btn = document.getElementById('eventoPauseBtn');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(eventoAutoPaused));
+    btn.textContent = eventoAutoPaused ? 'Reanudar' : 'Pausar';
+  }
+  if (eventoAutoPaused) stopEventoTimer();
+  else startEventoTimer();
 }
 
 function startEventoTimer() {
+  if (eventoAutoPaused) return;
   stopEventoTimer();
   eventoTimer = setInterval(() => {
     const slides = document.querySelectorAll('#eventoCarousel .evento-slide');
@@ -359,14 +372,65 @@ function stopEventoTimer() {
   if (!eventoSection) return;
   eventoSection.addEventListener('mouseenter', stopEventoTimer);
   eventoSection.addEventListener('mouseleave', startEventoTimer);
+  eventoSection.addEventListener('focusin', stopEventoTimer);
+  eventoSection.addEventListener('focusout', () => {
+    if (!eventoAutoPaused) startEventoTimer();
+  });
   startEventoTimer();
 })();
+
+// Gestión accesible de foco para diálogos y menú móvil
+let activeDialogEl = null;
+let lastFocusedBeforeDialog = null;
+
+function getFocusableElements(container) {
+  return Array.from(container.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(el => el.offsetParent !== null || el === document.activeElement);
+}
+
+function openDialogFocus(dialogEl) {
+  if (!dialogEl) return;
+  lastFocusedBeforeDialog = document.activeElement;
+  activeDialogEl = dialogEl;
+  const focusables = getFocusableElements(dialogEl);
+  if (focusables.length) focusables[0].focus();
+}
+
+function closeDialogFocus() {
+  activeDialogEl = null;
+  if (lastFocusedBeforeDialog && typeof lastFocusedBeforeDialog.focus === 'function') {
+    lastFocusedBeforeDialog.focus();
+  }
+  lastFocusedBeforeDialog = null;
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!activeDialogEl || e.key !== 'Tab') return;
+  const focusables = getFocusableElements(activeDialogEl);
+  if (!focusables.length) return;
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+});
 
 window.addEventListener('scroll', () => {
   document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 80);
 });
 function toggleMenu() {
-  document.getElementById('mobileMenu').classList.toggle('open');
+  const menu = document.getElementById('mobileMenu');
+  const burger = document.getElementById('hamburger');
+  const isOpen = menu.classList.toggle('open');
+  if (burger) burger.setAttribute('aria-expanded', String(isOpen));
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+  if (isOpen) openDialogFocus(menu);
+  else closeDialogFocus();
 }
 function tick() {
   const target = new Date('2027-06-05T16:00:00Z');
@@ -673,12 +737,15 @@ function openCategoryModal(catId) {
   const modal = document.getElementById('categoryModal');
   modal.classList.add('open');
   document.body.style.overflow = 'hidden'; // Lock background scrolling
+  openDialogFocus(modal);
 }
 
 function closeCategoryModal(e) {
   const modal = document.getElementById('categoryModal');
+  if (!modal.classList.contains('open')) return;
   modal.classList.remove('open');
   document.body.style.overflow = ''; // Unlock background scrolling
+  closeDialogFocus();
 }
 
 // Datos de las subcategorías / divisiones
@@ -763,6 +830,21 @@ const divisionDetails = {
       type: "Normativa de Vestimenta",
       rules: "Se rige bajo el reglamento de bañador y accesorios de la categoría principal en la que se inscriba."
     }
+  },
+  natural: {
+    title: "División Natural (Nueva 2027)",
+    gender: "Todas las Categorías",
+    badgeClass: "m",
+    image: "assets/promo_natural_2027.jpg",
+    description: "Nueva división oficial lanzada para la temporada 2027. Aplica a todas las categorías del campeonato para atletas que compiten de forma natural.",
+    poses: [
+      "Aplica para todas las categorías oficiales (Fit Model, Bikini, Wellness, Figure, Woman's Physique, Classic Physique, Men's Physique, Bodybuilding y Wheelchair).",
+      "Las poses reglamentarias corresponden a la categoría principal en la que se inscriba el atleta."
+    ],
+    suit: {
+      type: "Normativa de Vestimenta",
+      rules: "Se rige bajo el reglamento de bañador, calzado y accesorios de la categoría principal en la que compita."
+    }
   }
 };
 
@@ -816,11 +898,14 @@ function openDivisionModal(divId) {
   const modal = document.getElementById('categoryModal');
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
+  openDialogFocus(modal);
 }
 
 // Close modal with Escape key
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu && mobileMenu.classList.contains('open')) toggleMenu();
     closeCategoryModal();
     closeLightbox();
   }
@@ -834,9 +919,12 @@ function openLightbox(imgUrl, imgAlt) {
   img.alt = imgAlt;
   lightbox.classList.add('open');
   document.body.style.overflow = 'hidden';
+  openDialogFocus(lightbox);
 }
 function closeLightbox() {
   const lightbox = document.getElementById('imageLightbox');
+  if (!lightbox.classList.contains('open')) return;
   lightbox.classList.remove('open');
   document.body.style.overflow = '';
+  closeDialogFocus();
 }

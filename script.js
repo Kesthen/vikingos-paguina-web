@@ -610,11 +610,64 @@ function setupInscripcionForm() {
     musicaFileName.textContent = '';
   });
 
+  function limpiarErroresFormulario() {
+    const banner = document.getElementById('formErrorBanner');
+    if (banner) { banner.style.display = 'none'; banner.textContent = ''; }
+    formInscripcion.querySelectorAll('.input-error').forEach(el => {
+      el.classList.remove('input-error');
+      el.removeAttribute('aria-invalid');
+    });
+    formInscripcion.querySelectorAll('.field-error-msg').forEach(el => el.remove());
+  }
+
+  function mostrarErrorFormulario(msg, targetEl, focusEl) {
+    limpiarErroresFormulario();
+    const banner = document.getElementById('formErrorBanner');
+    if (banner) {
+      banner.textContent = msg;
+      banner.style.display = 'block';
+    }
+    if (targetEl) {
+      targetEl.classList.add('input-error');
+      targetEl.setAttribute('aria-invalid', 'true');
+      const errP = document.createElement('p');
+      errP.className = 'field-error-msg';
+      errP.textContent = msg;
+      const parent = targetEl.closest('.form-group') || targetEl.parentElement;
+      if (parent) parent.appendChild(errP);
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    const toFocus = focusEl || targetEl;
+    if (toFocus && typeof toFocus.focus === 'function') {
+      toFocus.focus({ preventScroll: true });
+    }
+  }
+
   // Envío del formulario oficial de inscripción
   formInscripcion.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btnEnviar = document.getElementById('btnSubmitInscripcion');
     if (btnEnviar && btnEnviar.disabled) return;
+    limpiarErroresFormulario();
+
+    const camposPersonales = [
+      { id: 'regNombre', label: 'Ingresa tu nombre completo.' },
+      { id: 'regCorreo', label: 'Ingresa un correo electrónico válido.' },
+      { id: 'regCedula', label: 'Ingresa tu número de cédula o documento.' },
+      { id: 'regCelular', label: 'Ingresa tu número de celular o WhatsApp.' },
+      { id: 'regCiudad', label: 'Ingresa tu ciudad y país.' }
+    ];
+    for (const c of camposPersonales) {
+      const el = document.getElementById(c.id);
+      if (!el || !el.value.trim()) {
+        mostrarErrorFormulario(c.label, el);
+        return;
+      }
+      if (c.id === 'regCorreo' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) {
+        mostrarErrorFormulario('El formato del correo electrónico no es válido.', el);
+        return;
+      }
+    }
 
     const nombre = document.getElementById('regNombre').value.trim();
     const correo = document.getElementById('regCorreo').value.trim();
@@ -623,30 +676,29 @@ function setupInscripcionForm() {
     const ciudad = document.getElementById('regCiudad').value.trim();
     const categoriaRadio = document.querySelector('input[name="regCategoria"]:checked');
     const divisionRadio = document.querySelector('input[name="regDivision"]:checked');
-    const terminosChecked = document.getElementById('regTerminos').checked;
-
-    if (!nombre || !correo || !cedula || !celular || !ciudad) {
-      alert("Por favor diligencie todos los campos personales obligatorios.");
-      return;
-    }
+    const terminosEl = document.getElementById('regTerminos');
+    const terminosChecked = terminosEl.checked;
 
     if (!categoriaRadio) {
-      alert("Por favor seleccione la categoría en la que va a competir.");
+      const cont = document.getElementById('categoriaOptionsContainer');
+      mostrarErrorFormulario('Selecciona la categoría en la que vas a competir.', cont, cont?.querySelector('input'));
       return;
     }
 
     if (!divisionRadio) {
-      alert("Por favor seleccione la división en la que va a competir.");
+      const cont = document.getElementById('divisionOptionsContainer');
+      mostrarErrorFormulario('Selecciona la división en la que vas a competir.', cont, cont?.querySelector('input'));
       return;
     }
 
     if (!comprobanteArchivo.nombre) {
-      alert("Es obligatorio adjuntar el comprobante de pago para validar su inscripción.");
+      const dz = document.getElementById('comprobanteDropzone');
+      mostrarErrorFormulario('Es obligatorio adjuntar el comprobante de pago (imagen o PDF) para validar tu inscripción.', dz);
       return;
     }
 
     if (!terminosChecked) {
-      alert("Debe aceptar los términos, reglamento y condiciones de Vikingos Classic Cajicá.");
+      mostrarErrorFormulario('Debes aceptar los términos, reglamento y condiciones de Vikingos Classic Cajicá.', terminosEl);
       return;
     }
 
@@ -690,7 +742,7 @@ function setupInscripcionForm() {
     const restaurarBoton = () => { if (btnEnviar) { btnEnviar.disabled = false; btnEnviar.innerHTML = textoOriginal; } };
     const fallo = (msg) => {
       restaurarBoton();
-      alert(`No se pudo completar la inscripción.\n\n${msg}\n\nRevise su conexión e intente de nuevo. Si el problema continúa, comuníquese con la organización.`);
+      mostrarErrorFormulario(`No se pudo completar la inscripción: ${msg}. Revisa tu conexión e intenta de nuevo.`, document.getElementById('formErrorBanner'));
     };
 
     // 1) Subir el comprobante
@@ -1662,6 +1714,7 @@ function normalizarDivision(val) {
   if (k.includes('novato')) return 'Novato';
   if (k.includes('avanzado') || k.includes('advance')) return 'Avanzado';
   if (k.includes('master') || k.includes('senior')) return 'Master';
+  if (k.includes('natural')) return 'Natural';
   return '';
 }
 
@@ -1817,7 +1870,8 @@ function divisionesCon(subs) {
     { nombre: 'Semi-novatos', subs: [] },
     { nombre: 'Novato', subs },
     { nombre: 'Avanzado', subs },
-    { nombre: 'Master', subs: [] }
+    { nombre: 'Master', subs: [] },
+    { nombre: 'Natural', subs: [] }
   ];
 }
 
@@ -2409,3 +2463,13 @@ if (btnGuiaUso && btnCerrarGuia && guiaModal) {
     }
   });
 }
+
+// Cierre con Escape para modales del panel de jueces
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const adminModal = document.getElementById('adminLoginModal');
+  if (adminModal && adminModal.style.display !== 'none') adminModal.style.display = 'none';
+  if (guiaModal && guiaModal.style.display !== 'none') guiaModal.style.display = 'none';
+  const compModal = document.getElementById('verComprobanteModal');
+  if (compModal && compModal.style.display !== 'none') compModal.style.display = 'none';
+});

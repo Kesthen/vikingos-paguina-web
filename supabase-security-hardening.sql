@@ -43,7 +43,7 @@ with check (
     'fit_model', 'bikini', 'wellness', 'figure', 'womans_physique',
     'classic_physique', 'mens_physique', 'bodybuilding', 'wheelchair'
   )
-  and division in ('Prejuvenil', 'Juvenil', 'Semi-novatos', 'Novato', 'Avanzado', 'Master')
+  and division in ('Prejuvenil', 'Juvenil', 'Semi-novatos', 'Novato', 'Avanzado', 'Master', 'Natural')
   and pago = 'Pendiente'
   and asistencia = 'Pendiente'
   and numero is null

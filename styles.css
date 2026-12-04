@@ -43,6 +43,42 @@
   outline-offset: 3px;
 }
 
+.form-help-inline {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form-help-inline a {
+  color: var(--gold-accent);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.form-error-banner {
+  background: rgba(192, 57, 43, 0.16);
+  border: 1px solid rgba(231, 76, 60, 0.55);
+  border-left: 4px solid var(--primary-light);
+  color: #ffd7d3;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.field-error-msg {
+  color: #ff8e84;
+  font-size: 0.85rem;
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.input-error {
+  border-color: var(--primary-light) !important;
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.25) !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
