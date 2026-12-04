@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Vikingos Classic — Fisicoculturismo y Fitness</title>
-<meta name="description" content="Vikingos Classic Bogotá 2026: evento de fisicoculturismo y fitness. Conoce las categorías, el reglamento y cómo inscribirte."/>
+<meta name="description" content="Vikingos Classic Cajicá 2027: evento de fisicoculturismo y fitness el 5 de junio de 2027. Conoce las categorías, el reglamento y cómo inscribirte."/>
 <link rel="canonical" href="https://vikingosclassic.com/"/>
 <link rel="icon" href="/apple-touch-icon.png" type="image/png" sizes="180x180"/>
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"/>
@@ -12,8 +12,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Vikingos Classic"/>
-<meta property="og:title" content="Vikingos Classic Bogotá 2026"/>
-<meta property="og:description" content="Evento de fisicoculturismo y fitness en Bogotá. Conoce las categorías, el reglamento y cómo inscribirte."/>
+<meta property="og:title" content="Vikingos Classic Cajicá 2027"/>
+<meta property="og:description" content="Evento de fisicoculturismo y fitness en Cajicá el 5 de junio de 2027. Conoce las categorías, el reglamento y cómo inscribirte."/>
 <meta property="og:url" content="https://vikingosclassic.com/"/>
 <meta property="og:locale" content="es_CO"/>
 <script type="application/ld+json">
@@ -21,1398 +21,14 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Vikingos Classic",
-  "alternateName": ["Vikingos Classic Bogotá", "vikingosclassic.com"],
+  "alternateName": ["Vikingos Classic Cajicá", "Vikingos Classic Bogotá", "vikingosclassic.com"],
   "url": "https://vikingosclassic.com/"
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;}
-:root{
-  --red:#C0392B;--red-bright:#E74C3C;
-  --gold:#C9A84C;--gold-light:#F0C040;
-  --dark:#060606;--dark2:#0b0b0b;--dark3:#121212;--dark4:#181818;
-  --gray:#888;--gray2:#444;
-  --light:#EDE8DF;--white:#FFFFFF;
-}
-html{scroll-behavior:smooth;}
-body{background:var(--dark);color:var(--light);font-family:'Rajdhani',sans-serif;overflow-x:hidden;}
-::-webkit-scrollbar{width:4px;}
-::-webkit-scrollbar-track{background:var(--dark);}
-::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
-#navbar{
-  position:fixed;top:0;left:0;right:0;z-index:1000;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:1.2rem 5vw;transition:background .4s,padding .3s,box-shadow .4s;
-}
-#navbar.scrolled{
-  background:rgba(6,6,6,.85);
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
-  border-bottom:1px solid rgba(201,168,76,.15);
-  padding:.8rem 5vw;
-  box-shadow:0 10px 30px rgba(0,0,0,0.8);
-}
-.nav-logo{display:flex;align-items:center;text-decoration:none;}
-.nav-logo img{
-  height:48px;width:auto;
-  filter:drop-shadow(0 0 10px rgba(192,57,43,.4));
-  mix-blend-mode:screen;
-}
-.nav-links{display:flex;gap:2.8rem;list-style:none;}
-.nav-links a{
-  font-family:'Cinzel',serif;font-size:.68rem;font-weight:600;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:rgba(255,255,255,.55);text-decoration:none;
-  transition:color .2s;position:relative;
-}
-.nav-links a::after{
-  content:'';position:absolute;bottom:-4px;left:0;right:0;
-  height:1px;background:var(--gold);
-  transform:scaleX(0);transform-origin:left;transition:transform .25s;
-}
-.nav-links a:hover{color:rgba(255,255,255,.9);}
-.nav-links a:hover::after{transform:scaleX(1);}
-.nav-cta{
-  font-family:'Cinzel',serif;font-size:.65rem;font-weight:700;
-  letter-spacing:.18em;text-transform:uppercase;
-  border:1px solid var(--red);color:var(--white);
-  padding:.55rem 1.6rem;text-decoration:none;transition:background .3s,border-color .3s,box-shadow .3s;
-  box-shadow:0 0 15px rgba(192,57,43,.25);
-}
-.nav-cta:hover{
-  background:var(--red);
-  border-color:var(--red-bright);
-  box-shadow:0 0 25px rgba(192,57,43,.6);
-}
-.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:.4rem;}
-.hamburger span{display:block;width:22px;height:1.5px;background:var(--white);transition:.3s;}
-.mobile-menu{
-  display:none;position:fixed;inset:0;z-index:999;
-  background:rgba(4,4,4,.98);backdrop-filter:blur(20px);flex-direction:column;
-  align-items:center;justify-content:center;gap:2.5rem;
-}
-.mobile-menu.open{display:flex;}
-.mobile-menu a{
-  font-family:'Cinzel',serif;font-size:1.1rem;font-weight:600;
-  letter-spacing:.2em;text-transform:uppercase;
-  color:var(--white);text-decoration:none;transition:color .2s;
-}
-.mobile-menu a:hover{color:var(--gold);}
-.mobile-close{
-  position:absolute;top:2rem;right:2rem;
-  font-family:'Cinzel',serif;font-size:.7rem;letter-spacing:.2em;
-  color:var(--gray);cursor:pointer;background:none;border:none;text-transform:uppercase;
-}
-#hero{
-  min-height:100vh;position:relative;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;overflow:hidden;
-  background:linear-gradient(180deg, rgba(6,6,6,0.3) 0%, rgba(6,6,6,0.95) 100%), url('assets/viking.png') no-repeat center center;
-  background-size:cover;
-}
-.hero-texture{
-  position:absolute;inset:0;
-  background-image:
-    repeating-linear-gradient(0deg,transparent,transparent 80px,rgba(192,57,43,.015) 80px,rgba(192,57,43,.015) 81px),
-    repeating-linear-gradient(90deg,transparent,transparent 80px,rgba(192,57,43,.015) 80px,rgba(192,57,43,.015) 81px);
-  pointer-events:none;
-}
-.hero-glow{
-  position:absolute;width:800px;height:800px;border-radius:50%;
-  background:radial-gradient(circle,rgba(192,57,43,.15) 0%,transparent 70%);
-  top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;
-}
-.hero-vignette{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse 100% 100% at 50% 50%,transparent 30%,rgba(0,0,0,.85) 100%);
-  pointer-events:none;
-}
-.hero-content{position:relative;z-index:2;padding:2rem;max-width:900px;}
-.hero-eyebrow{
-  display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-bottom:2rem;
-}
-.eyebrow-line{width:50px;height:1px;background:var(--gold);opacity:.6;}
-.eyebrow-text{
-  font-family:'Cinzel',serif;font-size:.62rem;font-weight:600;
-  letter-spacing:.45em;text-transform:uppercase;color:var(--gold);
-}
-.hero-logo{
-  width:min(320px,60vw);margin-bottom:1.5rem;
-  filter:drop-shadow(0 0 40px rgba(192,57,43,.5)) brightness(1.05);
-  mix-blend-mode:screen;
-  animation:floatLogo 6s ease-in-out infinite;
-}
-@keyframes floatLogo{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-.hero-title{
-  font-family:'Cinzel Decorative',serif;
-  font-size:clamp(3rem,10vw,7.5rem);font-weight:900;line-height:.85;
-  color:var(--white);letter-spacing:-.02em;margin-bottom:.5rem;
-  text-shadow:0 10px 30px rgba(0,0,0,0.5);
-}
-.hero-title .outline{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.35);}
-.hero-sub{
-  font-family:'Cinzel',serif;font-size:clamp(.9rem,2.5vw,1.3rem);
-  font-weight:400;letter-spacing:.5em;text-transform:uppercase;
-  color:var(--gold);margin-bottom:1.5rem;
-  text-shadow:0 4px 10px rgba(0,0,0,0.8);
-}
-.hero-rule{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.5rem;}
-.hero-rule-line{flex:1;max-width:120px;height:1px;background:rgba(255,255,255,.15);}
-.hero-rule-diamond{width:6px;height:6px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 10px var(--red);}
-.hero-slogan{
-  font-family:'Cinzel',serif;font-size:.85rem;font-weight:400;font-style:italic;
-  letter-spacing:.2em;color:rgba(255,255,255,.5);margin-bottom:3rem;
-  text-shadow:0 2px 5px rgba(0,0,0,0.5);
-}
-.hero-datebar{
-  display:inline-flex;align-items:stretch;
-  border:1px solid rgba(201,168,76,.3);margin-bottom:3.5rem;overflow:hidden;
-  box-shadow:0 15px 35px rgba(0,0,0,0.6);
-  backdrop-filter:blur(10px);
-}
-.hd-cell{padding:.75rem 2rem;font-family:'Cinzel',serif;font-size:.7rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;}
-.hd-cell.a{background:rgba(6,6,6,0.6);color:rgba(255,255,255,.7);border-right:1px solid rgba(201,168,76,.25);}
-.hd-cell.b{background:var(--red);color:var(--white);font-size:.85rem;text-shadow:0 1px 3px rgba(0,0,0,0.4);border-right:1px solid rgba(201,168,76,.25);}
-.hd-cell.c{background:rgba(6,6,6,0.6);color:rgba(255,255,255,.7);}
-.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;}
-.btn-fill{
-  font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;
-  background:var(--red);color:var(--white);padding:.9rem 2.8rem;text-decoration:none;
-  border:1px solid var(--red);transition:background .3s,transform .2s,box-shadow .3s;display:inline-block;
-  box-shadow:0 10px 25px rgba(192,57,43,0.3);
-}
-.btn-fill:hover{background:var(--red-bright);transform:translateY(-2px);box-shadow:0 15px 30px rgba(192,57,43,0.55);}
-.btn-outline{
-  font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;
-  background:transparent;color:rgba(255,255,255,.8);padding:.9rem 2.8rem;text-decoration:none;
-  border:1px solid rgba(255,255,255,.25);transition:border-color .3s,color .3s,transform .2s,box-shadow .3s;display:inline-block;
-  backdrop-filter:blur(5px);
-}
-.btn-outline:hover{border-color:var(--gold);color:var(--gold-light);transform:translateY(-2px);box-shadow:0 10px 25px rgba(201,168,76,0.25);}
-.hero-scroll{
-  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:.6rem;color:rgba(255,255,255,.35);
-}
-.scroll-label{font-family:'Cinzel',serif;font-size:.52rem;letter-spacing:.35em;text-transform:uppercase;}
-.scroll-track{width:1px;height:50px;background:rgba(255,255,255,.1);position:relative;overflow:hidden;}
-.scroll-track::after{
-  content:'';position:absolute;top:-50%;left:0;right:0;height:50%;
-  background:linear-gradient(to bottom,transparent,var(--red));
-  animation:scrollDown 1.8s ease-in-out infinite;
-}
-@keyframes scrollDown{0%{top:-50%;}100%{top:150%;}}
-#countdown{
-  background:var(--dark2);
-  border-top:1px solid rgba(201,168,76,.12);border-bottom:1px solid rgba(201,168,76,.12);
-  padding:5rem 2rem;
-  position:relative;
-}
-.cd-wrap{max-width:800px;margin:0 auto;text-align:center;}
-.cd-title{
-  font-family:'Cinzel',serif;font-size:.65rem;font-weight:600;
-  letter-spacing:.45em;text-transform:uppercase;color:var(--gray);margin-bottom:2.5rem;
-}
-.cd-flex{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;}
-.cd-unit-block{
-  display:flex;flex-direction:column;align-items:center;min-width:105px;
-  background:rgba(18,18,18,0.75);
-  border:1px solid rgba(201,168,76,0.15);
-  padding:1.4rem 1.2rem;
-  border-radius:4px;
-  backdrop-filter:blur(8px);
-  box-shadow:0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.03);
-  transition:border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-}
-.cd-unit-block:hover{
-  border-color:rgba(201,168,76,0.45);
-  transform:translateY(-4px);
-  box-shadow:0 15px 35px rgba(201,168,76,0.15);
-}
-.cd-number{
-  font-family:'Cinzel Decorative',serif;
-  font-size:clamp(2.8rem,9vw,5rem);font-weight:700;color:var(--gold-light);line-height:1;
-  text-shadow:0 0 15px rgba(201,168,76,0.25);
-}
-.cd-label{
-  font-family:'Cinzel',serif;font-size:.55rem;font-weight:600;
-  letter-spacing:.35em;text-transform:uppercase;color:var(--gray);margin-top:.8rem;
-}
-.cd-sep{
-  font-family:'Cinzel',serif;font-size:clamp(2rem,6vw,3rem);
-  color:var(--red);opacity:.5;line-height:1;margin-bottom:1.5rem;padding:0 .2rem;
-}
-.section-head{text-align:center;margin-bottom:5rem;}
-.s-eyebrow{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:1.2rem;}
-.s-line{width:30px;height:1px;background:var(--red);}
-.s-tag{font-family:'Cinzel',serif;font-size:.58rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--red);}
-.s-title{font-family:'Cinzel Decorative',serif;font-size:clamp(1.8rem,5vw,3.2rem);font-weight:700;color:var(--white);line-height:1.05;}
-.s-title em{color:var(--gold);font-style:normal;}
-.s-rule{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-top:1.8rem;}
-.s-rule-line{width:60px;height:1px;background:rgba(192,57,43,.3);}
-.s-rule-dot{width:4px;height:4px;background:var(--red);transform:rotate(45deg);}
-#evento{padding:8rem 5vw;background:var(--dark);}
-.evento-layout{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-.info-stack{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.04);}
-.info-row{
-  display:flex;align-items:flex-start;gap:2rem;padding:1.8rem 2rem;background:var(--dark);
-  border-left:2px solid transparent;transition:border-color .2s,background .2s;
-}
-.info-row:hover{border-left-color:var(--red);background:var(--dark3);}
-.ir-icon{
-  flex-shrink:0;width:38px;height:38px;border:1px solid rgba(192,57,43,.3);
-  display:flex;align-items:center;justify-content:center;
-}
-.ir-icon svg{width:18px;height:18px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.ir-label{font-family:'Cinzel',serif;font-size:.57rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
-.ir-value{font-size:1.05rem;font-weight:600;color:var(--white);line-height:1.4;}
-.ir-sub{font-size:.88rem;color:var(--gray);margin-top:.2rem;line-height:1.5;}
-.schedule-panel{
-  background:rgba(15,15,15,0.7);
-  border:1px solid rgba(255,255,255,.05);padding:2.5rem;
-  backdrop-filter:blur(10px);
-}
-.sp-head{
-  font-family:'Cinzel',serif;font-size:.6rem;font-weight:700;
-  letter-spacing:.4em;text-transform:uppercase;color:var(--gold);
-  padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:2rem;
-}
-.sch-item{
-  display:flex;gap:1.5rem;align-items:flex-start;
-  padding-bottom:2rem;margin-bottom:2rem;
-  border-bottom:1px solid rgba(255,255,255,.04);
-}
-.sch-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
-.sch-dot{width:10px;height:10px;background:var(--red);clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);flex-shrink:0;margin-top:4px;box-shadow:0 0 8px var(--red);}
-.sch-hora{font-family:'Cinzel',serif;font-size:.68rem;font-weight:700;color:var(--red);letter-spacing:.1em;margin-bottom:.3rem;}
-.sch-desc{font-size:1rem;font-weight:600;color:var(--white);}
-.sch-sub{font-size:.85rem;color:var(--gray);margin-top:.3rem;line-height:1.5;}
-#categorias{padding:8rem 5vw;background:var(--dark2);position:relative;}
-#categorias::before,#categorias::after{
-  content:'';position:absolute;left:0;right:0;height:1px;
-  background:linear-gradient(to right,transparent,rgba(201,168,76,.2),transparent);
-}
-#categorias::before{top:0;}#categorias::after{bottom:0;}
-.cats-wrap{max-width:1200px;margin:0 auto;}
-.cats-gender-label{
-  font-family:'Cinzel',serif;font-size:.6rem;font-weight:700;
-  letter-spacing:.4em;text-transform:uppercase;color:var(--gray);
-  display:flex;align-items:center;gap:1.5rem;margin-bottom:1.5rem;
-}
-.cats-gender-label::after{flex:1;height:1px;content:'';background:rgba(255,255,255,.05);}
-.cats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:rgba(255,255,255,.04);}
-.cat-tile{
-  background:rgba(11,11,11,0.65);padding:2.2rem 1.5rem;
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  transition:background .3s, transform .3s, border-color .3s;
-  position:relative;overflow:hidden;cursor:pointer;
-  border:1px solid transparent;
-  backdrop-filter:blur(5px);
-}
-.cat-tile::after{
-  content:'';position:absolute;bottom:0;left:0;right:0;height:1.5px;background:var(--red);
-  transform:scaleX(0);transform-origin:center;transition:transform .3s;
-}
-.cat-tile:hover{
-  background:var(--dark3);
-  transform:translateY(-4px);
-  border-color:rgba(192,57,43,.2);
-}
-.cat-tile:hover::after{transform:scaleX(1);}
-.cat-svg{width:40px;height:40px;margin-bottom:1.2rem;stroke:rgba(255,255,255,.25);fill:none;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s;}
-.cat-tile:hover class{stroke:var(--red);}
-.cat-tile:hover .cat-svg{stroke:var(--red);filter:drop-shadow(0 0 5px rgba(192,57,43,0.5));}
-.cat-name{font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--white);line-height:1.3;}
-.cat-badge{margin-top:.7rem;padding:.2rem .9rem;font-family:'Cinzel',serif;font-size:.5rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;border:1px solid;}
-.cat-badge.m{border-color:rgba(192,57,43,.35);color:rgba(192,57,43,.7);}
-.cat-badge.f{border-color:rgba(201,168,76,.25);color:rgba(201,168,76,.6);}
-#inscripcion{padding:8rem 5vw;background:var(--dark);}
-.ins-layout{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:center;}
-.ins-left p{font-size:1.05rem;font-weight:400;color:rgba(255,255,255,.55);line-height:1.9;margin-bottom:2.5rem;}
-.price-card{
-  border:1px solid rgba(201,168,76,.25);padding:1.5rem;margin-bottom:2.5rem;display:flex;align-items:center;gap:1.5rem;
-  background:rgba(15,15,15,0.7);
-  backdrop-filter:blur(8px);
-}
-.price-num{font-family:'Cinzel Decorative',serif;font-size:2.2rem;color:var(--gold-light);line-height:1;flex-shrink:0;text-shadow:0 0 10px rgba(201,168,76,0.3);}
-.price-info-label{font-family:'Cinzel',serif;font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
-.price-info-desc{font-size:.88rem;color:var(--gray);line-height:1.5;}
-.btn-inscribir{
-  font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;
-  background:var(--red);color:var(--white);padding:1.1rem 3rem;text-decoration:none;
-  display:inline-flex;align-items:center;gap:.8rem;border:1px solid var(--red);transition:background .2s,transform .2s,box-shadow .3s;
-  box-shadow:0 10px 25px rgba(192,57,43,0.3);
-}
-.btn-inscribir:hover{background:var(--red-bright);transform:translateY(-2px);box-shadow:0 15px 30px rgba(192,57,43,0.55);}
-.btn-inscribir svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.ins-right{
-  border:1px solid rgba(255,255,255,.05);padding:3rem;
-  background:rgba(15,15,15,0.7);
-  display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;
-  backdrop-filter:blur(8px);
-}
-.ins-right-label{font-family:'Cinzel',serif;font-size:.6rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gray);}
-.qr-frame{
-  border:1px solid rgba(201,168,76,.2);padding:1.5rem;display:flex;flex-direction:column;align-items:center;gap:1rem;
-  background:rgba(6,6,6,0.4);
-}
-.qr-link{font-family:'Cinzel',serif;font-size:.6rem;color:var(--gold);text-decoration:none;letter-spacing:.08em;border-bottom:1px solid rgba(201,168,76,.3);padding-bottom:.2rem;transition:color 0.2s;}
-.qr-link:hover{color:var(--white);border-bottom-color:var(--white);}
-.ins-open-badge{
-  background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.25);padding:.4rem 1.5rem;
-  font-family:'Cinzel',serif;font-size:.58rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--red);
-  display:inline-flex;align-items:center;gap:.6rem;
-}
-.open-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.5s ease-in-out infinite;box-shadow:0 0 8px var(--red);}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
-#galeria{padding:8rem 5vw;background:var(--dark2);}
-/* ===== GALLERY ===== */
-.gal-wrap{max-width:1280px;margin:0 auto;}
-.gal-tabs{display:flex;justify-content:center;gap:.6rem;margin-bottom:3rem;flex-wrap:wrap;}
-.gal-tab{
-  font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.18em;
-  text-transform:uppercase;padding:.55rem 1.8rem;border:1px solid rgba(255,255,255,.12);
-  color:rgba(255,255,255,.45);background:transparent;cursor:pointer;
-  transition:all .3s ease;border-radius:2px;
-}
-.gal-tab:hover{border-color:rgba(201,168,76,.4);color:rgba(255,255,255,.7);}
-.gal-tab.active{
-  border-color:var(--gold);color:var(--gold-light);
-  background:rgba(201,168,76,.08);box-shadow:0 0 18px rgba(201,168,76,.15);
-}
-.gal-grid{
-  columns:4 220px;column-gap:8px;
-  transition:opacity .3s;
-}
-.gal-item{
-  break-inside:avoid;margin-bottom:8px;
-  position:relative;overflow:hidden;cursor:pointer;
-  border:1px solid rgba(255,255,255,.04);
-  border-radius:4px;background:var(--dark3);
-  transition:transform .35s,box-shadow .35s;
-}
-.gal-item:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 0 1px rgba(201,168,76,.25);}
-.gal-item img{
-  width:100%;display:block;object-fit:cover;
-  filter:grayscale(20%) contrast(1.05);
-  transition:transform .55s,filter .55s;
-}
-.gal-item:hover img{transform:scale(1.06);filter:grayscale(0%) contrast(1.1) brightness(1.05);}
-.gal-item-cap{
-  position:absolute;bottom:0;left:0;right:0;
-  padding:2.2rem 1rem .7rem;
-  background:linear-gradient(transparent,rgba(0,0,0,.88));
-  opacity:0;transition:opacity .3s;
-}
-.gal-item:hover .gal-item-cap{opacity:1;}
-.gal-item-cap span{
-  font-family:'Cinzel',serif;font-size:.52rem;font-weight:600;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
-}
-.gal-zoom-icon{
-  position:absolute;top:.7rem;right:.7rem;
-  width:28px;height:28px;border-radius:50%;
-  background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;transition:opacity .3s;
-}
-.gal-item:hover .gal-zoom-icon{opacity:1;}
-.gal-zoom-icon svg{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2;}
-/* Video items */
-.gal-vid-item{
-  break-inside:avoid;margin-bottom:8px;
-  position:relative;border:1px solid rgba(185,28,28,.25);
-  border-radius:4px;background:#000;overflow:hidden;
-  display:none;
-}
-.gal-vid-item.show{display:block;}
-.gal-vid-item video{width:100%;display:block;max-height:340px;object-fit:contain;background:#000;}
-.gal-vid-badge{
-  position:absolute;top:.7rem;left:.7rem;
-  font-family:'Rajdhani',sans-serif;font-size:.7rem;font-weight:700;
-  letter-spacing:.15em;text-transform:uppercase;
-  background:var(--red);color:#fff;padding:.2rem .6rem;
-  border-radius:2px;pointer-events:none;
-}
-/* Lightbox */
-#gal-lightbox{
-  position:fixed;inset:0;z-index:9999;
-  background:rgba(0,0,0,.96);backdrop-filter:blur(10px);
-  display:flex;align-items:center;justify-content:center;
-  opacity:0;pointer-events:none;transition:opacity .3s;
-}
-#gal-lightbox.open{opacity:1;pointer-events:all;}
-.lb-img-wrap{
-  max-width:92vw;max-height:90vh;
-  display:flex;align-items:center;justify-content:center;
-  position:relative;
-}
-#lb-img{max-width:100%;max-height:90vh;object-fit:contain;border-radius:6px;box-shadow:0 0 80px rgba(0,0,0,.8);display:block;}
-.lb-close{
-  position:fixed;top:1.5rem;right:1.8rem;
-  width:42px;height:42px;border-radius:50%;
-  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
-  color:#fff;font-size:1.4rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .2s;z-index:10001;
-}
-.lb-close:hover{background:rgba(185,28,28,.7);}
-.lb-arrow{
-  position:fixed;top:50%;transform:translateY(-50%);
-  width:48px;height:48px;border-radius:50%;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-  color:#fff;font-size:1.5rem;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:background .25s,border-color .25s;z-index:10001;
-}
-.lb-arrow:hover{background:rgba(201,168,76,.2);border-color:rgba(201,168,76,.5);}
-#lb-prev{left:1.2rem;}
-#lb-next{right:1.2rem;}
-.lb-counter{
-  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);
-  font-family:'Rajdhani',sans-serif;font-size:.85rem;font-weight:700;
-  letter-spacing:.18em;color:rgba(255,255,255,.45);
-}
-/* Footer gallery */
-.gal-footer{display:flex;align-items:center;justify-content:space-between;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.05);flex-wrap:wrap;gap:1.5rem;}
-.gal-footer-text{font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gray);}
-.btn-ig{
-  font-family:'Cinzel',serif;font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);
-  padding:.7rem 1.8rem;text-decoration:none;display:inline-flex;align-items:center;gap:.7rem;transition:border-color .3s,color .3s,box-shadow .3s;
-}
-.btn-ig svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
-.btn-ig:hover{border-color:var(--gold);color:var(--gold-light);box-shadow:0 0 15px rgba(201,168,76,0.2);}
-#sobre{padding:8rem 5vw;background:var(--dark);}
-.sobre-layout{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
-.sobre-ghost{font-family:'Cinzel Decorative',serif;font-size:min(13rem,18vw);font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(192,57,43,.07);line-height:1;margin-bottom:-2rem;user-select:none;}
-.sobre-kicker{font-family:'Cinzel',serif;font-size:.6rem;font-weight:600;letter-spacing:.4em;text-transform:uppercase;color:var(--red);margin-bottom:1rem;}
-.sobre-h{font-family:'Cinzel Decorative',serif;font-size:clamp(1.6rem,3.5vw,2.8rem);color:var(--white);line-height:1.1;margin-bottom:1.8rem;}
-.sobre-p{font-size:1rem;font-weight:400;color:rgba(255,255,255,.5);line-height:1.95;margin-bottom:1rem;}
-.sobre-divider{width:40px;height:1px;background:var(--red);margin:2rem 0;}
-.org-lbl{font-family:'Cinzel',serif;font-size:.55rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);}
-.org-val{font-family:'Cinzel',serif;font-size:1rem;font-weight:700;color:var(--gold);}
-.sobre-stats{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.04);}
-.stat-block{background:var(--dark);padding:2rem 2.5rem;border-left:2px solid transparent;transition:border-color .2s,background .2s;}
-.stat-block:hover{border-left-color:var(--red);background:var(--dark3);}
-.stat-num{font-family:'Cinzel Decorative',serif;font-size:3.5rem;line-height:1;}
-.stat-num.red{color:var(--red);text-shadow:0 0 10px rgba(192,57,43,0.3);}
-.stat-num.gold{color:var(--gold);text-shadow:0 0 10px rgba(201,168,76,0.3);}
-.stat-lbl{font-family:'Cinzel',serif;font-size:.6rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-top:.4rem;}
-.stat-sub{font-size:.9rem;color:rgba(255,255,255,.4);margin-top:.3rem;}
-#contacto{padding:8rem 5vw;background:var(--dark2);position:relative;}
-#contacto::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(to right,transparent,rgba(201,168,76,.2),transparent);}
-.contacto-wrap{max-width:1000px;margin:0 auto;}
-.social-row{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,.04);margin-bottom:1px;}
-.soc-card{
-  background:rgba(15,15,15,0.6);padding:2.5rem 2rem;
-  display:flex;align-items:center;gap:1.8rem;text-decoration:none;
-  transition:background .2s;position:relative;overflow:hidden;
-  backdrop-filter:blur(5px);
-}
-.soc-card::after{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--red);transform:scaleY(0);transform-origin:bottom;transition:transform .3s;}
-.soc-card:hover{background:var(--dark3);}
-.soc-card:hover::after{transform:scaleY(1);}
-.soc-icon{width:44px;height:44px;flex-shrink:0;border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;}
-.soc-icon svg{width:20px;height:20px;stroke:rgba(255,255,255,.4);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke 0.2s;}
-.soc-card:hover .soc-icon svg{stroke:var(--red);filter:drop-shadow(0 0 4px var(--red));}
-.soc-plat{font-family:'Cinzel',serif;font-size:.58rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gray);margin-bottom:.3rem;}
-.soc-handle{font-size:1rem;font-weight:600;color:var(--white);}
-.wa-bar{
-  background:rgba(15,15,15,0.6);border:1px solid rgba(255,255,255,.04);
-  padding:2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-top:1px;
-  backdrop-filter:blur(5px);
-}
-.wa-lbl{font-family:'Cinzel',serif;font-size:.58rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.4rem;}
-.wa-num{font-family:'Cinzel',serif;font-size:1.4rem;font-weight:700;color:var(--white);}
-.btn-wa{
-  font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
-  background:rgba(37,211,102,.08);color:#25D366;padding:.9rem 2.2rem;text-decoration:none;
-  border:1px solid rgba(37,211,102,.25);display:inline-flex;align-items:center;gap:.8rem;transition:background .2s,box-shadow .3s;
-}
-.btn-wa:hover{background:rgba(37,211,102,.16);box-shadow:0 0 15px rgba(37,211,102,0.25);}
-.btn-wa svg{width:18px;height:18px;fill:#25D366;flex-shrink:0;}
-footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding:5rem 5vw 3rem;}
-.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4rem;margin-bottom:4rem;}
-.footer-logo{display:flex;align-items:center;text-decoration:none;margin-bottom:1rem;}
-.footer-logo img{height:64px;width:auto;opacity:.8;filter:grayscale(10%);mix-blend-mode:screen;}
-.footer-tagline{font-family:'Cinzel',serif;font-size:.6rem;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gray);font-style:italic;}
-.footer-col-title{font-family:'Cinzel',serif;font-size:.62rem;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--gray);margin-bottom:1.5rem;}
-.footer-links{list-style:none;display:flex;flex-direction:column;gap:.8rem;}
-.footer-links a{font-size:.9rem;color:rgba(255,255,255,.35);text-decoration:none;font-family:'Cinzel',serif;letter-spacing:.05em;transition:color .2s;}
-.footer-links a:hover{color:var(--gold-light);}
-.footer-contact{display:flex;flex-direction:column;gap:.8rem;}
-.fc-row{font-size:.88rem;color:rgba(255,255,255,.35);}
-.fc-row a{color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
-.fc-row a:hover{color:var(--gold-light);}
-.footer-bottom{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding-top:2rem;border-top:1px solid rgba(255,255,255,.04);flex-wrap:wrap;gap:1rem;}
-.footer-copy{font-size:.8rem;color:rgba(255,255,255,.15);font-family:'Cinzel',serif;letter-spacing:.05em;}
-.footer-made{font-size:.72rem;color:rgba(255,255,255,.1);font-family:'Cinzel',serif;letter-spacing:.1em;text-transform:uppercase;}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
-.reveal.up{opacity:1;transform:translateY(0);}
-.reveal-delay-1{transition-delay:.12s;}
-.reveal-delay-2{transition-delay:.24s;}
-
-/* Custom Timeline Style */
-.sch-items-wrap {
-  position: relative;
-}
-.sch-items-wrap::before {
-  content: '';
-  position: absolute;
-  top: 5px;
-  bottom: 5px;
-  left: 4px;
-  width: 2px;
-  background: linear-gradient(to bottom, rgba(192, 57, 43, 0.1), var(--red) 20%, var(--red) 80%, rgba(192, 57, 43, 0.1));
-  opacity: 0.5;
-}
-
-/* Custom SVG Category Icons */
-.cat-svg {
-  width: 44px;
-  height: 44px;
-  margin-bottom: 1.2rem;
-  stroke: url(#gold-grad);
-  fill: none;
-  stroke-width: 1.2px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke 0.3s, transform 0.3s, filter 0.3s;
-}
-.cat-tile:hover .cat-svg {
-  stroke: url(#red-grad);
-  transform: scale(1.1);
-  filter: drop-shadow(0 0 8px rgba(231, 76, 60, 0.6));
-}
-
-/* Viking Ticket Pass Layout */
-.viking-ticket {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  background: linear-gradient(135deg, rgba(20, 20, 20, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%) !important;
-  border: 1px solid rgba(201, 168, 76, 0.25) !important;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  position: relative;
-  margin-top: 2rem;
-}
-.viking-ticket::before, .viking-ticket::after {
-  content: '';
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  background: var(--dark);
-  border-radius: 50%;
-  left: calc(43.5% - 12px);
-  z-index: 5;
-  border: 1px solid rgba(201, 168, 76, 0.25);
-  box-shadow: inset 0 0 8px rgba(0,0,0,0.8);
-}
-.viking-ticket::before { top: -12px; }
-.viking-ticket::after { bottom: -12px; }
-
-.ins-left-ticket {
-  padding: 2.2rem;
-  border-right: 2px dashed rgba(201, 168, 76, 0.2);
-  position: relative;
-}
-.ins-right-ticket {
-  padding: 2.2rem;
-  background: rgba(6, 6, 6, 0.4);
-  position: relative;
-}
-
-/* Barcode decoration */
-.barcode {
-  display: flex;
-  gap: 2px;
-  height: 35px;
-  margin-top: 1rem;
-  opacity: 0.35;
-  transition: opacity 0.3s;
-}
-.viking-ticket:hover .barcode {
-  opacity: 0.6;
-}
-.barcode span {
-  width: 2px;
-  height: 100%;
-  background: var(--white);
-  display: block;
-}
-.barcode span:nth-child(even) { width: 3px; }
-.barcode span:nth-child(3n) { width: 1px; }
-.barcode span:nth-child(5n) { width: 4px; }
-
-@media(max-width:1000px){
-  .footer-inner{grid-template-columns:1fr 1fr;gap:3rem;}
-  .sobre-layout,.ins-layout,.evento-layout{grid-template-columns:1fr;}
-  .sobre-ghost{font-size:7rem;}
-  
-  .viking-ticket {
-    grid-template-columns: 1fr;
-  }
-  .viking-ticket::before, .viking-ticket::after {
-    display: none;
-  }
-  .ins-left-ticket {
-    border-right: none;
-    border-bottom: 2px dashed rgba(201, 168, 76, 0.2);
-    padding: 2.5rem 1.5rem;
-  }
-  .ins-right-ticket {
-    padding: 2.5rem 1.5rem;
-  }
-}
-@media(max-width:768px){
-  .nav-links,.nav-cta,.nav-cta-panel{display:none;}
-  .hamburger{display:flex;}
-  .social-row{grid-template-columns:1fr;}
-  .gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
-  .gal-cell:nth-child(1){grid-column:1/3;grid-row:auto;}
-  .gal-cell:nth-child(n){grid-column:auto;}
-  .gallery-mosaic .gal-cell{height:180px;}
-  .footer-inner{grid-template-columns:1fr;}
-}
-@media(max-width:480px){
-  .hero-datebar{flex-direction:column;}
-  .hd-cell.a,.hd-cell.c{border:none;border-top:1px solid rgba(201,168,76,.15);}
-  .hd-cell.b{border:none;border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);}
-  .cd-sep{display:none;}
-  .cd-flex{gap:0.5rem;}
-  .cd-unit-block{min-width:80px;padding:1rem 0.6rem;}
-}
-@media(max-width:1100px){
-  #navbar{padding:1rem 4vw;gap:1rem;}
-  .nav-links,.nav-cta,.nav-cta-panel{display:none;}
-  .hamburger{display:flex;}
-  .mobile-menu{gap:clamp(.75rem,2.5vh,1.5rem);padding:5rem 1.5rem 2rem;overflow-y:auto;}
-  .mobile-menu a{font-size:clamp(.9rem,3vw,1.1rem);}
-}
-@media(max-width:600px){
-  #hero{min-height:100svh;}
-  .hero-content{width:100%;padding:5rem 1rem 4rem;}
-  .hero-eyebrow{gap:.6rem;margin-bottom:1.25rem;}
-  .eyebrow-text{font-size:.55rem;letter-spacing:.25em;}
-  .eyebrow-line{width:28px;}
-  .hero-title{font-size:clamp(2.8rem,15vw,5rem);line-height:.95;}
-  .hero-sub{font-size:clamp(.75rem,3.5vw,1rem);letter-spacing:.24em;}
-  .hero-slogan{font-size:.72rem;margin-bottom:1.5rem;}
-  .hero-datebar{display:flex;width:100%;max-width:360px;flex-direction:column;margin-bottom:1.5rem;}
-  .hd-cell{padding:.7rem .5rem;font-size:.68rem;}
-  .hd-cell.a,.hd-cell.b{border-right:0;border-bottom:1px solid rgba(201,168,76,.25);}
-  .hero-btns{width:100%;gap:.75rem;}
-  .hero-btns a{width:100%;padding:.85rem 1rem;font-size:.65rem;}
-  .hero-scroll{display:none;}
-}
-@media(max-width:600px){
-  #gal-fotos.gal-grid{
-    columns:unset;
-    column-count:unset;
-    column-width:auto;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:8px;
-  }
-  #gal-fotos .gal-item{min-width:0;margin:0;break-inside:auto;}
-  #gal-fotos .gal-item img{width:100%;height:auto;}
-}
-@media(max-width:360px){
-  .viking-ticket,.ins-left-ticket,.ins-right-ticket{width:100%;min-width:0;}
-  .ins-left-ticket,.ins-right-ticket{padding:1.5rem 1rem;}
-  .ins-left-ticket>p,.price-card{min-width:0;max-width:100%;}
-  .price-row{gap:.65rem!important;align-items:flex-start!important;}
-  .price-row .price-num{font-size:1.45rem!important;}
-  .price-row>div:last-child{flex:1 1 120px;min-width:0;}
-  .price-info-label,.price-info-desc{overflow-wrap:anywhere;}
-}
-
-/* Modal de Categorías */
-.cat-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
-  background: rgba(4, 4, 4, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-.cat-modal.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-.cat-modal-card {
-  position: relative;
-  background: linear-gradient(135deg, #0b0b0b 0%, #121212 100%);
-  border: 1px solid rgba(201, 168, 76, 0.25);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-  border-radius: 8px;
-  width: 100%;
-  max-width: 620px;
-  padding: 2.5rem;
-  transform: scale(0.92);
-  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-  overflow-y: auto;
-  max-height: 90vh;
-}
-.cat-modal.open .cat-modal-card {
-  transform: scale(1);
-}
-.cat-modal-close {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  background: none;
-  border: none;
-  color: var(--gray);
-  font-size: 1.8rem;
-  cursor: pointer;
-  transition: color 0.2s;
-  line-height: 1;
-}
-.cat-modal-close:hover {
-  color: var(--red);
-}
-.cat-modal-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  padding-bottom: 1rem;
-}
-.cat-modal-title {
-  font-family: 'Cinzel Decorative', serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--white);
-  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
-}
-.cat-modal-badge {
-  padding: 0.2rem 0.8rem;
-  font-family: 'Cinzel', serif;
-  font-size: 0.55rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  border: 1px solid;
-  border-radius: 2px;
-}
-.cat-modal-badge.m {
-  border-color: rgba(192, 57, 43, 0.4);
-  color: var(--red-bright);
-  background: rgba(192, 57, 43, 0.05);
-}
-.cat-modal-badge.f {
-  border-color: rgba(201, 168, 76, 0.3);
-  color: var(--gold-light);
-  background: rgba(201, 168, 76, 0.05);
-}
-.cat-modal-desc {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.6;
-  margin-bottom: 1.5rem;
-}
-.cat-modal-image-wrap {
-  width: 100%;
-  margin-bottom: 1.8rem;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid rgba(201, 168, 76, 0.2);
-  background: rgba(0, 0, 0, 0.3);
-}
-.cat-modal-img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.cat-modal-body {
-  display: flex;
-  flex-direction: column;
-  gap: 1.8rem;
-}
-.cat-modal-section {
-  background: rgba(6, 6, 6, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.03);
-  padding: 1.5rem;
-  border-radius: 4px;
-}
-.cat-modal-section-title {
-  font-family: 'Cinzel', serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.cat-modal-section-title svg {
-  width: 16px;
-  height: 16px;
-  stroke: var(--gold);
-  fill: none;
-  stroke-width: 1.8px;
-}
-.cat-modal-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.cat-modal-list li {
-  font-size: 0.92rem;
-  color: rgba(255, 255, 255, 0.85);
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  line-height: 1.4;
-}
-.cat-modal-list li::before {
-  content: "—";
-  color: var(--red);
-  font-weight: bold;
-}
-.cat-modal-suit-type {
-  font-family: 'Cinzel', serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: var(--white);
-  margin-bottom: 0.4rem;
-  text-transform: uppercase;
-}
-.cat-modal-suit-rules {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.65);
-  line-height: 1.5;
-}
-.cat-modal-text {
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.8);
-  line-height: 1.5;
-}
-.cat-modal-footer {
-  margin-top: 2rem;
-  display: flex;
-  justify-content: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.04);
-  padding-top: 1.5rem;
-}
-.cat-modal-logo {
-  height: 40px;
-  opacity: 0.35;
-  mix-blend-mode: screen;
-}
-
-/* Modal clases weight/height styling */
-.cat-modal-classes {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-.cat-modal-class-group {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-  padding-bottom: 0.8rem;
-}
-.cat-modal-class-group:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-.cat-modal-class-name {
-  font-family: 'Cinzel', serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--gold-light);
-  margin-bottom: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-.cat-modal-class-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
-}
-.cat-modal-class-table td {
-  padding: 0.35rem 0;
-  color: rgba(255, 255, 255, 0.75);
-}
-.cat-modal-class-table td:last-child {
-  text-align: right;
-  color: var(--white);
-  font-weight: 600;
-}
-.cat-modal-class-table tr {
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
-}
-.cat-modal-class-table tr:last-child {
-  border-bottom: none;
-}
-
-/* Reglamento Section styling */
-#reglamento {
-  padding: 8rem 5vw;
-  background: var(--dark3);
-  position: relative;
-}
-.rules-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-.rule-card {
-  background: rgba(11, 11, 11, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  padding: 2.2rem;
-  border-radius: 6px;
-  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-  display: flex;
-  flex-direction: column;
-  backdrop-filter: blur(5px);
-}
-.rule-card:hover {
-  border-color: rgba(201, 168, 76, 0.25);
-  transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
-}
-.rule-icon {
-  width: 38px;
-  height: 38px;
-  margin-bottom: 1.2rem;
-  stroke: var(--gold);
-  fill: none;
-  stroke-width: 1.5px;
-}
-.rule-title {
-  font-family: 'Cinzel', serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--white);
-  margin-bottom: 1.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  padding-bottom: 0.5rem;
-}
-.rule-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.65);
-  line-height: 1.5;
-  margin-bottom: 1.8rem;
-}
-.rule-list li {
-  position: relative;
-  padding-left: 1.2rem;
-}
-.rule-list li::before {
-  content: "★";
-  position: absolute;
-  left: 0;
-  color: var(--gold);
-  font-size: 0.75rem;
-  top: 2px;
-}
-.btn-afiche {
-  font-family: 'Cinzel', serif;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--gold);
-  text-decoration: none;
-  border: 1px solid rgba(201, 168, 76, 0.25);
-  padding: 0.6rem 1.2rem;
-  text-align: center;
-  margin-top: auto;
-  transition: background 0.3s, color 0.3s, border-color 0.3s;
-  cursor: pointer;
-}
-.btn-afiche:hover {
-  background: var(--gold);
-  color: var(--dark);
-  border-color: var(--gold);
-}
-
-/* ===== VIDEO PROMO SECTION ===== */
-#video-promo {
-  padding: 7rem 2rem;
-  background: var(--dark);
-  position: relative;
-  overflow: hidden;
-}
-#video-promo::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(185,28,28,0.10) 0%, transparent 65%),
-              radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.07) 0%, transparent 65%);
-  pointer-events: none;
-}
-.vp-inner {
-  max-width: 1100px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3rem;
-}
-.vp-head {
-  text-align: center;
-}
-.vp-kicker {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--red);
-  margin-bottom: 0.8rem;
-}
-.vp-title {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 900;
-  color: var(--gold-light);
-  margin: 0;
-  line-height: 1.15;
-}
-.vp-title em {
-  font-style: normal;
-  color: #fff;
-}
-.vp-rule {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-top: 1.2rem;
-  justify-content: center;
-}
-.vp-rule-line {
-  height: 1px;
-  width: 60px;
-  background: linear-gradient(90deg, transparent, var(--gold));
-}
-.vp-rule-line:last-child {
-  background: linear-gradient(90deg, var(--gold), transparent);
-}
-.vp-rule-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-}
-.vp-frame {
-  width: 100%;
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow:
-    0 0 0 1px rgba(201,168,76,0.25),
-    0 0 60px rgba(185,28,28,0.20),
-    0 30px 80px rgba(0,0,0,0.6);
-  background: #0a0a0a;
-}
-.vp-frame::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, rgba(201,168,76,0.5), rgba(185,28,28,0.3), transparent 50%);
-  z-index: 1;
-  pointer-events: none;
-}
-.vp-frame video {
-  width: 100%;
-  display: block;
-  border-radius: 14px;
-  outline: none;
-  max-height: 580px;
-  object-fit: contain;
-  background: #000;
-}
-.vp-play-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: radial-gradient(ellipse at center, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.25) 70%, transparent 100%);
-  cursor: pointer;
-  z-index: 5;
-  transition: opacity 0.35s ease;
-  border-radius: 14px;
-}
-.vp-play-overlay.hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-.vp-play-btn {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  background: rgba(185,28,28,0.85);
-  border: 2px solid rgba(201,168,76,0.6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 0 0 0 rgba(185,28,28,0.5);
-  animation: vpPulse 2.4s ease-in-out infinite;
-}
-.vp-play-btn:hover {
-  transform: scale(1.12);
-  background: var(--red);
-  box-shadow: 0 0 40px rgba(185,28,28,0.6);
-}
-.vp-play-btn svg {
-  width: 34px;
-  height: 34px;
-  fill: #fff;
-  margin-left: 5px;
-}
-.vp-play-label {
-  margin-top: 1rem;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.75);
-}
-@keyframes vpPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(185,28,28,0.5); }
-  50% { box-shadow: 0 0 0 18px rgba(185,28,28,0); }
-}
-@media (max-width: 600px) {
-  .vp-play-btn { width: 64px; height: 64px; }
-  .vp-play-btn svg { width: 26px; height: 26px; }
-}
-
-/* ===== MÉTODOS DE PAGO ===== */
-.payment-methods {
-  margin-top: 1.8rem;
-  margin-bottom: 2.2rem;
-}
-.pm-title {
-  font-family: 'Cinzel', serif;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.pm-title::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, rgba(201, 168, 76, 0.25), transparent);
-}
-.pm-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-.pm-card {
-  position: relative;
-  background: rgba(11, 11, 11, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 6px;
-  padding: 1.2rem 1rem;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 270px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-}
-.pm-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  opacity: 0.85;
-}
-.pm-card.bancolombia::before {
-  background: linear-gradient(90deg, #FDDA24 0%, #002F6C 50%, #E4002B 100%);
-}
-.pm-card.bancolombia:hover {
-  border-color: rgba(253, 218, 36, 0.3);
-  box-shadow: 0 12px 30px rgba(253, 218, 36, 0.08), 0 0 15px rgba(253, 218, 36, 0.05);
-  transform: translateY(-3px);
-}
-.pm-card.nequi::before {
-  background: linear-gradient(90deg, #E4007F 0%, #3a1c5d 100%);
-}
-.pm-card.nequi:hover {
-  border-color: rgba(228, 0, 127, 0.3);
-  box-shadow: 0 12px 30px rgba(228, 0, 127, 0.08), 0 0 15px rgba(228, 0, 127, 0.05);
-  transform: translateY(-3px);
-}
-.pm-card.daviplata::before {
-  background: #E21A22;
-}
-.pm-card.daviplata:hover {
-  border-color: rgba(226, 26, 34, 0.3);
-  box-shadow: 0 12px 30px rgba(226, 26, 34, 0.08), 0 0 15px rgba(226, 26, 34, 0.05);
-  transform: translateY(-3px);
-}
-.pm-brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  margin-bottom: 0.4rem;
-}
-.pm-qr-img {
-  width: 130px;
-  height: 130px;
-  margin: 0.6rem auto;
-  border-radius: 4px;
-  overflow: hidden;
-  background: #ffffff;
-  padding: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
-  transition: transform 0.3s ease;
-}
-.pm-card:hover .pm-qr-img {
-  transform: scale(1.03);
-}
-.pm-qr-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-.pm-qr-img.pm-qr-pending {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-  box-shadow: none;
-}
-.pm-qr-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  color: rgba(255, 255, 255, 0.3);
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.pm-qr-placeholder svg {
-  width: 32px;
-  height: 32px;
-  stroke: rgba(255, 255, 255, 0.25);
-  stroke-width: 1.5;
-}
-.brand-name {
-  font-family: 'Cinzel', serif;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--white);
-}
-.pm-details {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 0.4rem;
-}
-.pm-type, .pm-holder {
-  font-family: 'Cinzel', serif;
-  font-size: 0.52rem;
-  font-weight: 600;
-  color: var(--gray);
-  margin-bottom: 0.2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.pm-num {
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--gold-light);
-  letter-spacing: 0.08em;
-  transition: color 0.2s;
-  line-height: 1.1;
-}
-.pm-card:hover .pm-num {
-  color: var(--white);
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
-}
-.pm-copy-tooltip {
-  position: absolute;
-  bottom: 6px;
-  right: 8px;
-  font-family: 'Rajdhani', sans-serif;
-  font-size: 0.55rem;
-  font-weight: 600;
-  color: var(--gray);
-  opacity: 0;
-  transition: opacity 0.3s, color 0.2s;
-  pointer-events: none;
-  letter-spacing: 0.05em;
-}
-.pm-card:hover .pm-copy-tooltip {
-  opacity: 0.75;
-}
-@media (max-width: 600px) {
-  .cat-modal { padding: 12px; align-items: flex-start; overflow-y: auto; }
-  .cat-modal-card { max-height: calc(100dvh - 24px); padding: 1.25rem 1rem; }
-  .cat-modal-close { top: .75rem; right: .75rem; }
-  .cat-modal-header { padding-right: 2rem; }
-  .cat-modal-section { padding: 1rem; }
-  .cat-modal-footer { justify-content: center !important; }
-  .cat-modal-footer > * { max-width: 100%; }
-  .cat-modal-class-table { font-size: .78rem; }
-  #gal-lightbox { padding: 12px; }
-}
-@media (max-width: 768px) {
-  .pm-grid {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
-  }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Outfit:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="landing.css"/>
 
   <!-- Estilos del Formulario Oficial de Inscripción y Panel de Jueces -->
   <link rel="stylesheet" href="styles.css">
@@ -1482,7 +98,7 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
   <div class="hero-content">
     <div class="hero-eyebrow">
       <div class="eyebrow-line"></div>
-      <span class="eyebrow-text">Quinta Edicion &middot; 2026</span>
+      <span class="eyebrow-text">Sexta Edición &middot; 2027</span>
       <div class="eyebrow-line"></div>
     </div>
     <h1 class="hero-title">
@@ -1496,9 +112,9 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
     </div>
     <p class="hero-slogan">"Al mejor estilo vikingo"</p>
     <div class="hero-datebar">
-      <div class="hd-cell a">17 y 18 de Octubre</div>
-      <div class="hd-cell b">2026</div>
-      <div class="hd-cell c">Bogotá, Colombia</div>
+      <div class="hd-cell a">5 de Junio</div>
+      <div class="hd-cell b">2027</div>
+      <div class="hd-cell c">Cajicá, Colombia</div>
     </div>
     <div class="hero-btns">
       <a href="#inscripcion" onclick="event.preventDefault(); abrirInscripcion();" class="btn-fill">Inscribete ahora</a>
@@ -1541,8 +157,8 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
           </div>
           <div>
             <div class="ir-label">Fecha</div>
-            <div class="ir-value">17 y 18 de Octubre, 2026</div>
-            <div class="ir-sub">Sábado y Domingo</div>
+            <div class="ir-value">5 de Junio, 2027</div>
+            <div class="ir-sub">Sábado</div>
           </div>
         </div>
         <div class="info-row">
@@ -1551,8 +167,8 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
           </div>
           <div>
             <div class="ir-label">Lugar</div>
-            <div class="ir-value">Teatro Crisanto Luque</div>
-            <div class="ir-sub">Calle 20 # 9 - 45 &middot; Bogotá D.C.</div>
+            <div class="ir-value">Cajicá, Cundinamarca</div>
+            <div class="ir-sub">Sede por confirmar &middot; Colombia</div>
           </div>
         </div>
         <div class="info-row">
@@ -1561,8 +177,8 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
           </div>
           <div>
             <div class="ir-label">Inicio del espectáculo</div>
-            <div class="ir-value">11:00 AM (18-Oct)</div>
-            <div class="ir-sub">Registro y pesaje: Sábado 17-Oct de 1:00 PM &mdash; 5:00 PM</div>
+            <div class="ir-value">Sábado 5 de Junio, 2027</div>
+            <div class="ir-sub">Horarios oficiales de pesaje y tarima por confirmar</div>
           </div>
         </div>
         <div class="info-row">
@@ -1579,27 +195,27 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
       <div class="schedule-panel reveal reveal-delay-1">
         <div class="sp-head">Cronograma Oficial</div>
         <div class="sch-items-wrap">
-          <!-- Día 1 -->
+          <!-- Día del Evento -->
           <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--gold); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1rem; border-left: 2px solid var(--gold); padding-left: 0.5rem;">
-            Sábado 17 de Octubre
+            Sábado 5 de Junio de 2027
           </div>
           <div class="sch-item">
             <div class="sch-dot" style="background:var(--gold);"></div>
             <div>
-              <div class="sch-hora">1:00 PM &mdash; 5:00 PM</div>
+              <div class="sch-hora">Pesaje y Registro</div>
               <div class="sch-desc">Registro y Pesaje Oficial</div>
-              <div class="sch-sub">Presentación obligatoria de todos los atletas inscritos.</div>
+              <div class="sch-sub">Horario por confirmar. Presentación obligatoria de todos los atletas inscritos.</div>
             </div>
           </div>
           
-          <!-- Día 2 -->
+          <!-- Competencia -->
           <div style="font-family:'Cinzel',serif; font-size:0.75rem; font-weight:700; color:var(--red); letter-spacing:0.1em; text-transform:uppercase; margin-top:2rem; margin-bottom:1rem; border-left: 2px solid var(--red); padding-left: 0.5rem;">
-            Domingo 18 de Octubre
+            Competencia y Finales
           </div>
           <div class="sch-item">
             <div class="sch-dot"></div>
             <div>
-              <div class="sch-hora">11:00 AM</div>
+              <div class="sch-hora">5 de Junio, 2027</div>
               <div class="sch-desc">Inicio del Campeonato y Finales</div>
               <div class="sch-sub">Inicio de competencias para todas las categorías oficiales.</div>
             </div>
@@ -1752,86 +368,7 @@ footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding
   </div>
 </section>
 
-<script>
-function togglePromoVideo() {
-  const video = document.getElementById('promoVideo');
-  const overlay = document.getElementById('vpOverlay');
-  if (video.paused) {
-    video.play();
-    overlay.classList.add('hidden');
-  } else {
-    video.pause();
-    overlay.classList.remove('hidden');
-  }
-}
-document.addEventListener('DOMContentLoaded', function() {
-  const video = document.getElementById('promoVideo');
-  const overlay = document.getElementById('vpOverlay');
-  if (video) {
-    video.addEventListener('ended', function() {
-      overlay.classList.remove('hidden');
-      video.currentTime = 0;
-    });
-    video.addEventListener('click', function() {
-      if (!video.paused) {
-        video.pause();
-        overlay.classList.remove('hidden');
-      }
-    });
-  }
-});
 
-/* ---- Copiar métodos de pago al portapapeles ---- */
-function copyToClipboard(text, element) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function() {
-      showTooltipCopied(element);
-    }).catch(function(err) {
-      fallbackCopyToClipboard(text, element);
-    });
-  } else {
-    fallbackCopyToClipboard(text, element);
-  }
-}
-
-function fallbackCopyToClipboard(text, element) {
-  const textArea = document.createElement("textarea");
-  textArea.value = text;
-  textArea.style.top = "0";
-  textArea.style.left = "0";
-  textArea.style.position = "fixed";
-  textArea.style.opacity = "0";
-  document.body.appendChild(textArea);
-  textArea.focus();
-  textArea.select();
-  try {
-    const successful = document.execCommand('copy');
-    if (successful) {
-      showTooltipCopied(element);
-    } else {
-      console.error('Fallback: Copiado fallido');
-    }
-  } catch (err) {
-    console.error('Fallback: Error al copiar', err);
-  }
-  document.body.removeChild(textArea);
-}
-
-function showTooltipCopied(element) {
-  const tooltip = element.querySelector('.pm-copy-tooltip');
-  if (tooltip) {
-    const originalText = tooltip.textContent;
-    tooltip.textContent = '¡Copiado!';
-    tooltip.style.opacity = '1';
-    tooltip.style.color = 'var(--gold-light)';
-    setTimeout(function() {
-      tooltip.textContent = originalText;
-      tooltip.style.opacity = '';
-      tooltip.style.color = '';
-    }, 2000);
-  }
-}
-</script>
 
 <section id="galeria">
   <div class="gal-wrap">
@@ -1874,135 +411,16 @@ function showTooltipCopied(element) {
   <div class="lb-counter" id="lb-counter"></div>
 </div>
 
-<script>
-// =============================================================
-// ██████╗  █████╗ ██╗     ███████╗██████╗ ██╗ █████╗
-// ██╔════╝ ██╔══██╗██║     ██╔════╝██╔══██╗██║██╔══██╗
-// ██║  ███╗███████║██║     █████╗  ██████╔╝██║███████║
-// ██║   ██║██╔══██║██║     ██╔══╝  ██╔══██╗██║██╔══██║
-// ╚██████╔╝██║  ██║███████╗███████╗██║  ██║██║██║  ██║
-//  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═╝
-//
-// ┌─────────────────────────────────────────────────────────┐
-// │  CONFIGURACION DE LA GALERIA — FACIL DE ACTUALIZAR      │
-// │                                                         │
-// │  Para agregar fotos:                                    │
-// │  1. Copia la foto a la carpeta "galeria"                │
-// │  2. Nombra la foto: gal_XX.jpeg  (ej: gal_27.jpeg)     │
-// │  3. Cambia TOTAL_FOTOS al nuevo número total            │
-// │                                                         │
-// │  Para agregar videos:                                   │
-// │  1. Copia el video a la carpeta "galeria"               │
-// │  2. Nombra el video: gal_vid_XX.mp4  (ej: gal_vid_06)  │
-// │  3. Cambia TOTAL_VIDEOS al nuevo número total           │
-// └─────────────────────────────────────────────────────────┘
 
-var TOTAL_FOTOS  = 26;   // ← Cambia este número para más fotos
-var TOTAL_VIDEOS = 5;    // ← Cambia este número para más videos
-
-// =============================================================
-// No necesitas modificar nada debajo de esta línea
-// =============================================================
-
-// Generar array de rutas de fotos automáticamente
-var lbImages = [];
-for (var f = 1; f <= TOTAL_FOTOS; f++) {
-  var numF = f < 10 ? '0' + f : '' + f;
-  lbImages.push('galeria/gal_' + numF + '.jpeg');
-}
-
-// Generar el grid de fotos
-(function buildFotoGrid() {
-  var grid = document.getElementById('gal-fotos');
-  var zoom = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-  grid.innerHTML = lbImages.map(function(src, i) {
-    return '<div class="gal-item" onclick="lbOpen(' + i + ')">' +
-      '<img src="' + src + '" alt="Vikingos Classic foto ' + (i+1) + '" loading="lazy"/>' +
-      '<div class="gal-item-cap"><span>Vikingos Classic</span></div>' +
-      '<div class="gal-zoom-icon">' + zoom + '</div>' +
-      '</div>';
-  }).join('');
-  document.getElementById('count-fotos').textContent = TOTAL_FOTOS;
-})();
-
-// Generar el grid de videos automáticamente
-(function buildVideoGrid() {
-  var grid = document.getElementById('gal-videos');
-  var html = '';
-  for (var v = 1; v <= TOTAL_VIDEOS; v++) {
-    var numV = v < 10 ? '0' + v : '' + v;
-    html += '<div class="gal-vid-item show">' +
-      '<div class="gal-vid-badge">&#9654; Video ' + v + '</div>' +
-      '<video controls preload="metadata" playsinline>' +
-      '<source src="galeria/gal_vid_' + numV + '.mp4" type="video/mp4">' +
-      '</video></div>';
-  }
-  grid.innerHTML = html;
-  document.getElementById('count-videos').textContent = TOTAL_VIDEOS;
-})();
-
-// ---- Gallery filter tabs ----
-function galFilter(tab) {
-  var fotos = document.getElementById('gal-fotos');
-  var videos = document.getElementById('gal-videos');
-  var tF = document.getElementById('tab-fotos');
-  var tV = document.getElementById('tab-videos');
-  if (tab === 'fotos') {
-    fotos.style.display = '';
-    videos.style.display = 'none';
-    tF.classList.add('active');
-    tV.classList.remove('active');
-  } else {
-    fotos.style.display = 'none';
-    videos.style.display = '';
-    tV.classList.add('active');
-    tF.classList.remove('active');
-  }
-}
-
-// ---- Lightbox ----
-var lbIdx = 0;
-function lbOpen(i) {
-  lbIdx = i;
-  document.getElementById('lb-img').src = lbImages[lbIdx];
-  document.getElementById('lb-counter').textContent = (lbIdx+1) + ' / ' + lbImages.length;
-  document.getElementById('gal-lightbox').classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function lbClose() {
-  document.getElementById('gal-lightbox').classList.remove('open');
-  document.body.style.overflow = '';
-}
-function lbNav(dir) {
-  lbIdx = (lbIdx + dir + lbImages.length) % lbImages.length;
-  var img = document.getElementById('lb-img');
-  img.style.opacity = '0';
-  setTimeout(function(){
-    img.src = lbImages[lbIdx];
-    document.getElementById('lb-counter').textContent = (lbIdx+1) + ' / ' + lbImages.length;
-    img.style.transition = 'opacity .25s';
-    img.style.opacity = '1';
-  }, 150);
-}
-document.getElementById('gal-lightbox').addEventListener('click', function(e) {
-  if (e.target === this) lbClose();
-});
-document.addEventListener('keydown', function(e) {
-  if (!document.getElementById('gal-lightbox').classList.contains('open')) return;
-  if (e.key === 'ArrowRight') lbNav(1);
-  if (e.key === 'ArrowLeft') lbNav(-1);
-  if (e.key === 'Escape') lbClose();
-});
-</script>
 
 <section id="sobre">
   <div class="sobre-layout">
     <div class="reveal">
-      <div class="sobre-ghost">V</div>
-      <div class="sobre-kicker">Quinta edicion &middot; Angels Gym</div>
+      <div class="sobre-ghost">VI</div>
+      <div class="sobre-kicker">Sexta edición &middot; Angels Gym</div>
       <h2 class="sobre-h">La Escuela<br/>de Campeones</h2>
       <p class="sobre-p">Vikingos Classic es el evento de fisicoculturismo y fitness mas epico del pais. Ano tras ano reunimos a los guerreros mas dedicados del iron sport en un escenario donde la fuerza, la disciplina y el arte se convierten en leyenda.</p>
-      <p class="sobre-p">Con cinco ediciones forjando campeones, el Vikingos Classic se ha consolidado como la plataforma donde los atletas demuestran que el verdadero espiritu vikingo no muere, evoluciona.</p>
+      <p class="sobre-p">Con cinco ediciones forjando campeones y rumbo a nuestra sexta entrega en Cajicá, el Vikingos Classic se ha consolidado como la plataforma donde los atletas demuestran que el verdadero espíritu vikingo no muere, evoluciona.</p>
       <div class="sobre-divider"></div>
       <div>
         <div class="org-lbl">Organizado por</div>
@@ -2019,9 +437,9 @@ document.addEventListener('keydown', function(e) {
         <div class="stat-lbl">Categorias en competencia</div>
       </div>
       <div class="stat-block">
-        <div class="stat-num" style="font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;color:rgba(255,255,255,.7); line-height:1.2;">Teatro Crisanto Luque</div>
-        <div class="stat-lbl">Bogotá D.C.</div>
-        <div class="stat-sub">Calle 20 # 9 - 45</div>
+        <div class="stat-num" style="font-family:'Cinzel',serif;font-size:1.25rem;font-weight:700;color:rgba(255,255,255,.7); line-height:1.2;">Cajicá</div>
+        <div class="stat-lbl">Cundinamarca</div>
+        <div class="stat-sub">5 de Junio, 2027</div>
       </div>
     </div>
   </div>
@@ -2038,7 +456,7 @@ document.addEventListener('keydown', function(e) {
     <div class="viking-ticket reveal">
       <div class="ins-left-ticket">
         <div class="ins-open-badge"><div class="open-dot"></div>Inscripciones abiertas</div>
-        <p style="margin-top:2rem;">Listo para demostrar tu fortaleza en el escenario? Las inscripciones para la quinta edicion del Vikingos Classic estan abiertas. Completa el formulario oficial y asegura tu lugar.</p>
+        <p style="margin-top:2rem;">¿Listo para demostrar tu fortaleza en el escenario? Las inscripciones para la sexta edición del Vikingos Classic están abiertas. Completa el formulario oficial y asegura tu lugar.</p>
         <div class="price-card" style="flex-direction: column; align-items: flex-start; gap: 1rem;">
           <div class="price-row" style="display: flex; align-items: center; gap: 1.5rem; width: 100%;">
             <div class="price-num" style="font-size: 1.8rem;">$280.000</div>
@@ -2260,14 +678,14 @@ document.addEventListener('keydown', function(e) {
         <div class="fc-row"><a href="https://wa.me/573123634033">+57 312 363 4033</a></div>
         <div class="fc-row"><a href="https://wa.me/573112213482">+57 311 221 3482</a></div>
         <div class="fc-row"><a href="https://www.instagram.com/vikingosclassic?igsh=MTZuOGQxNTJ3czYwYg==" target="_blank">@vikingosclassic</a></div>
-        <div class="fc-row">Bogotá D.C., Colombia</div>
-        <div class="fc-row">Teatro Crisanto Luque (Calle 20 # 9 - 45)</div>
+        <div class="fc-row">Cajicá, Cundinamarca, Colombia</div>
+        <div class="fc-row">5 de Junio de 2027 (Sede por confirmar)</div>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="footer-copy">2026 Vikingos Classic &middot; Angels Gym</div>
-    <div class="footer-made">Fisicoculturismo y Fitness &middot; V Edicion</div>
+    <div class="footer-copy">2027 Vikingos Classic &middot; Angels Gym</div>
+    <div class="footer-made">Fisicoculturismo y Fitness &middot; VI Edición</div>
   </div>
 </footer>
   </div>
@@ -2279,10 +697,9 @@ document.addEventListener('keydown', function(e) {
     <header class="main-header">
       <div class="header-inner">
         <div class="brand">
-          <span class="brand-axe"></span>
           <div class="brand-text">
             <span class="brand-title">VIKINGOS CLASSIC</span>
-            <span class="brand-subtitle">BOGOTÁ 2026</span>
+            <span class="brand-subtitle">CAJICÁ 2027</span>
           </div>
         </div>
         <nav class="nav-tabs">
@@ -2309,29 +726,26 @@ document.addEventListener('keydown', function(e) {
       <!-- Banner del Evento -->
       <div class="event-banner">
         <div class="banner-badge">INSCRIPCIONES ABIERTAS</div>
-        <h1 class="banner-title">VIKINGOS CLASSIC BOGOTA</h1>
+        <h1 class="banner-title">VIKINGOS CLASSIC CAJICÁ</h1>
         <p class="banner-tagline">¡BIENVENID@ A ESTA COMPETENCIA ÉPICA!</p>
         
         <div class="event-info-grid">
           <div class="info-card">
-            <span class="info-icon"></span>
             <div>
               <strong>Lugar del Evento</strong>
-              <p>Teatro Crisanto Luque (Calle 20 #9 - 45)</p>
+              <p>Cajicá, Cundinamarca (Sede por confirmar)</p>
             </div>
           </div>
           <div class="info-card">
-            <span class="info-icon"></span>
             <div>
               <strong>Registro y Pesaje</strong>
-              <p>17/10/2026 — 1:00 pm a 5:00 pm</p>
+              <p>05/06/2027 — Horario por confirmar</p>
             </div>
           </div>
           <div class="info-card">
-            <span class="info-icon"></span>
             <div>
               <strong>Competencia y Finales</strong>
-              <p>18/10/2026 — 11:00 am</p>
+              <p>05/06/2027 — Cajicá 2027</p>
             </div>
           </div>
         </div>
@@ -2347,7 +761,7 @@ document.addEventListener('keydown', function(e) {
               <div>
                 <h4> Inscripción y Pagos</h4>
                 <ul>
-                  <li>Valor de inscripción: <strong>$200.000 COP</strong> (por categoría).</li>
+                  <li>Valor de inscripción: <strong>$280.000 COP</strong> (Pre-inscripción anticipada) / <strong>$300.000 COP</strong> (Ordinaria en pesaje), por categoría.</li>
                   <li>El valor no es reembolsable ni transferible bajo ninguna circunstancia.</li>
                   <li>Adjunta el comprobante legible (captura o PDF) en este formulario.</li>
                 </ul>
@@ -2420,7 +834,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="fit_model" required>
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Fit Model</span>
                 </div>
               </label>
@@ -2428,7 +841,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="bikini">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Bikini</span>
                 </div>
               </label>
@@ -2436,7 +848,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="classic_physique">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Classic Physique</span>
                 </div>
               </label>
@@ -2444,7 +855,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="wellness">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Wellness</span>
                 </div>
               </label>
@@ -2452,7 +862,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="mens_physique">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Men's Physique</span>
                 </div>
               </label>
@@ -2460,7 +869,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="figure">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Figure</span>
                 </div>
               </label>
@@ -2468,7 +876,6 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="womans_physique">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Woman's Physique</span>
                 </div>
               </label>
@@ -2476,8 +883,14 @@ document.addEventListener('keydown', function(e) {
               <label class="option-card">
                 <input type="radio" name="regCategoria" value="bodybuilding">
                 <div class="card-content">
-                  <span class="card-icon"></span>
                   <span class="card-title">Bodybuilding</span>
+                </div>
+              </label>
+
+              <label class="option-card">
+                <input type="radio" name="regCategoria" value="wheelchair">
+                <div class="card-content">
+                  <span class="card-title">Wheelchair</span>
                 </div>
               </label>
 
@@ -2586,7 +999,7 @@ document.addEventListener('keydown', function(e) {
               <input type="checkbox" id="regTerminos" required>
               <span class="checkmark"></span>
               <span class="checkbox-label">
-                Declaro que he leído, entiendo y acepto las condiciones de inscripción, orden de salida y exoneración de responsabilidad del <strong>Vikingos Classic Bogotá</strong>.
+                Declaro que he leído, entiendo y acepto las condiciones de inscripción, orden de salida y exoneración de responsabilidad del <strong>Vikingos Classic Cajicá</strong>.
               </span>
             </label>
           </div>
@@ -2607,13 +1020,13 @@ document.addEventListener('keydown', function(e) {
           <div class="modal-header">
             <span class="modal-axe"></span>
             <h3>¡INSCRIPCIÓN EXITOSA!</h3>
-            <p>Bienvenido a las filas de Vikingos Classic Bogotá</p>
+            <p>Bienvenido a las filas de Vikingos Classic Cajicá</p>
           </div>
           
           <div class="ticket-card" id="atletaTicket">
             <div class="ticket-header">
               <span class="ticket-badge">PASE OFICIAL DE ATLETA</span>
-              <span class="ticket-code" id="ticketRadicado">VK-2026-0000</span>
+              <span class="ticket-code" id="ticketRadicado">VK-2027-0000</span>
             </div>
             
             <div class="ticket-body">
@@ -2644,8 +1057,8 @@ document.addEventListener('keydown', function(e) {
             </div>
 
             <div class="ticket-footer">
-              <p> <strong>Lugar:</strong> Teatro Crisanto Luque (Calle 20 #9 - 45)</p>
-              <p> <strong>Pesaje obligatorio:</strong> 17 de Octubre de 2026 (1:00 pm a 5:00 pm)</p>
+              <p> <strong>Lugar:</strong> Cajicá, Cundinamarca (Sede por confirmar)</p>
+              <p> <strong>Fecha del evento:</strong> Sábado 5 de Junio de 2027</p>
             </div>
           </div>
 
@@ -2967,486 +1380,7 @@ document.addEventListener('keydown', function(e) {
   <!-- Modales y Scripts de la Página Principal -->
   
 
-<script>
-window.addEventListener('scroll',()=>{
-  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>80);
-});
-function toggleMenu(){
-  document.getElementById('mobileMenu').classList.toggle('open');
-}
-function tick(){
-  const target=new Date('2026-10-17T17:00:00Z');
-  const now=new Date();
-  const diff=target-now;
-  if(diff<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(id=>document.getElementById(id).textContent='00');return;}
-  const pad=n=>String(n).padStart(2,'0');
-  document.getElementById('cd-d').textContent=pad(Math.floor(diff/86400000));
-  document.getElementById('cd-h').textContent=pad(Math.floor((diff%86400000)/3600000));
-  document.getElementById('cd-m').textContent=pad(Math.floor((diff%3600000)/60000));
-  document.getElementById('cd-s').textContent=pad(Math.floor((diff%60000)/1000));
-}
-tick();setInterval(tick,1000);
-const obs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('up');obs.unobserve(e.target);}});
-},{threshold:0,rootMargin:'0px 0px 80px 0px'});
-document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
-
-// Datos detallados de las categorías
-const categoryDetails = {
-  bodybuilding: {
-    title: "Bodybuilding",
-    gender: "Masculino",
-    badgeClass: "m",
-    image: "categorias/cat_bodybuilding.jpeg",
-    description: "En esta categoría observamos un desarrollo exuberante de la masa muscular, en la cual priman la proporción, la simetría, la separación muscular, la estriación muscular y la profundidad en los cortes, conservando siempre una proporción en X y en V.",
-    poses: [
-      "1. Doble bíceps de frente",
-      "2. Expansión de frente",
-      "3. Pecho de lado",
-      "4. Doble bíceps de espalda",
-      "5. Expansión de espalda",
-      "6. Tríceps de lado",
-      "7. Abdomen y muslos"
-    ],
-    suit: {
-      type: "Tanga tipo V",
-      rules: "Es una tanga tipo V. No se permite tipo hilo ni tampoco ajustarlo por encima de los glúteos."
-    },
-    choreography: "Coreografía individual obligatoria de 1 minuto."
-  },
-  classic_physique: {
-    title: "Classic Physique",
-    gender: "Masculino",
-    badgeClass: "m",
-    image: "categorias/cat_classic_physique.jpeg",
-    description: "Esta categoría busca un punto intermedio entre Men's Physique y Culturismo, conservando una línea clásica con proporción en X hacia la cintura y excelente simetría con una relación peso con altura.",
-    poses: [
-      "1. Doble bíceps de frente",
-      "2. Pecho de lado",
-      "3. Doble bíceps de espalda",
-      "4. Abdomen y muslos",
-      "5. Pose clásica favorita"
-    ],
-    suit: {
-      type: "Bañador tipo tanga",
-      rules: "Debe ser un bañador tipo tanga. No puede ser bóxer."
-    },
-    choreography: "Coreografía individual obligatoria de 1 minuto.",
-    classes: [
-      {
-        name: "CLASE \"A\" (Hasta 170 cm)",
-        limits: [
-          { height: "Hasta 1.63 m", weight: "Hasta 75.5 kg" },
-          { height: "Hasta 1.65 m", weight: "Hasta 78.0 kg" },
-          { height: "Hasta 1.68 m", weight: "Hasta 80.3 kg" },
-          { height: "Hasta 1.70 m", weight: "Hasta 82.6 kg" }
-        ]
-      },
-      {
-        name: "CLASE \"B\" (Hasta 178 cm)",
-        limits: [
-          { height: "Hasta 1.73 m", weight: "Hasta 84.8 kg" },
-          { height: "Hasta 1.75 m", weight: "Hasta 88.0 kg" },
-          { height: "Hasta 1.78 m", weight: "Hasta 91.6 kg" }
-        ]
-      },
-      {
-        name: "CLASE \"C\" (Hasta 183 cm)",
-        limits: [
-          { height: "Hasta 1.80 m", weight: "Hasta 94.8 kg" },
-          { height: "Hasta 1.83 m", weight: "Hasta 98.4 kg" }
-        ]
-      },
-      {
-        name: "CLASE \"D\" (Más de 183 cm)",
-        limits: [
-          { height: "Hasta 1.85 m", weight: "Hasta 101.6 kg" },
-          { height: "Hasta 1.88 m", weight: "Hasta 105.2 kg" },
-          { height: "Hasta 1.91 m", weight: "Hasta 108.4 kg" },
-          { height: "Hasta 1.93 m", weight: "Hasta 111.6 kg" },
-          { height: "Hasta 1.96 m", weight: "Hasta 114.8 kg" },
-          { height: "Hasta 1.98 m", weight: "Hasta 117.9 kg" },
-          { height: "Hasta 2.01 m", weight: "Hasta 121.1 kg" },
-          { height: "Más de 2.01 m", weight: "Hasta 124.3 kg" }
-        ]
-      }
-    ]
-  },
-  mens_physique: {
-    title: "Men's Physique",
-    gender: "Masculino",
-    badgeClass: "m",
-    image: "categorias/cat_mens_physique.jpeg",
-    description: "La categoría cuenta con un físico atlético, de musculatura no tan exuberante como en culturismo pero conservando la proporción y la simetría. Buena separación de hombros y proporción en V con relación a la cintura.",
-    poses: [
-      "1. De frente",
-      "2. De espalda (al posar es opcional llevar la mano a la cintura)"
-    ],
-    suit: {
-      type: "Bermuda de competencia",
-      rules: "Es un bañador tipo bermuda. No puede llevar distintivos que no sean de fábrica, el cordón no debe llevarse suelto."
-    }
-  },
-  wheelchair: {
-    title: "Wheelchair",
-    gender: "Masculino",
-    badgeClass: "m",
-    image: "categorias/cat_wheelchair.jpeg",
-    description: "Categoría diseñada para atletas que compiten en silla de ruedas. Se evalúa principalmente el desarrollo de la masa muscular superior, la simetría, la densidad y la definición del tren superior.",
-    poses: [
-      "1. Doble bíceps de frente",
-      "2. Pecho de lado",
-      "3. Doble bíceps de espalda",
-      "4. Tríceps de lado",
-      "5. Más musculoso"
-    ],
-    suit: {
-      type: "Pantalón largo / Bermuda",
-      rules: "Pantalón deportivo largo o bermuda holgada. Silla de ruedas limpia y de presentación formal."
-    }
-  },
-  womans_physique: {
-    title: "Woman's Physique",
-    gender: "Femenino",
-    badgeClass: "f",
-    image: "categorias/cat_womans_physique.jpeg",
-    description: "Busca un desarrollo muscular femenino superior al de la categoría Figure pero sin llegar a la hipertrofia extrema del culturismo femenino tradicional. Se valora la definición, simetría y una presentación estética muy elegante.",
-    poses: [
-      "1. Doble bíceps de frente (con manos abiertas)",
-      "2. Perfil de pecho",
-      "3. Doble bíceps de espalda (con manos abiertas)",
-      "4. Perfil de tríceps",
-      "5. Abdomen y muslos"
-    ],
-    suit: {
-      type: "Bikini en V de 2 piezas (Sin tacones)",
-      rules: "Las competidoras posan descalzas (sin tacones). Bañador de dos piezas tipo bikini en V. Joyería opcional."
-    }
-  },
-  wellness: {
-    title: "Wellness Fitness",
-    gender: "Femenino",
-    badgeClass: "f",
-    image: "categorias/cat_wellness.jpeg",
-    description: "La categoría cuenta con un físico atlético, con mayor desarrollo de la masa corporal en caderas, glúteos y muslos. El tren superior cuenta con un desarrollo mucho menor al de la parte inferior.",
-    poses: [
-      "1. De frente",
-      "2. Perfil izquierdo",
-      "3. De espalda",
-      "4. Perfil derecho"
-    ],
-    suit: {
-      type: "Bikini en V de 2 piezas",
-      rules: "Tacón máximo 12cm (obligatorio), joyería a elección. El bañador de competencia consta de 2 piezas tipo bikini en V, la parte inferior no puede ser hilo o similares."
-    }
-  },
-  figure: {
-    title: "Figure",
-    gender: "Femenino",
-    badgeClass: "f",
-    image: "categorias/cat_figure.jpeg",
-    description: "Esta categoría busca un mayor desarrollo muscular en general, en la profundidad de la espalda y su ancho, conservando la simetría y una pequeña separación muscular.",
-    poses: [
-      "1. De frente",
-      "2. Perfil izquierdo",
-      "3. De espalda",
-      "4. Perfil derecho"
-    ],
-    suit: {
-      type: "Bikini en V de 2 piezas",
-      rules: "Tacón obligatorio, joyería opcional. El bañador de competencia consta de 2 piezas tipo bikini en V, la parte inferior no puede ser hilo o similares."
-    }
-  },
-  bikini: {
-    title: "Bikini Fitness",
-    gender: "Femenino",
-    badgeClass: "f",
-    image: "categorias/cat_bikini.jpeg",
-    description: "Se evalúa la proporción, simetría, el tono muscular, el dominio de tarima y la correcta presentación. Recordemos que no se debe contar con una definición extrema ni un desarrollo muscular exuberante.",
-    poses: [
-      "1. De frente",
-      "2. De espalda (las poses deben ser muy femeninas sin pasar a lo vulgar)"
-    ],
-    suit: {
-      type: "Bikini de 2 piezas",
-      rules: "Tacón máximo 12cm (obligatorio), joyería a elección. El bañador de competencia consta de 2 piezas tipo bikini, la parte inferior no puede ser hilo o similares."
-    }
-  },
-  fit_model: {
-    title: "Fit Model",
-    gender: "Femenino",
-    badgeClass: "f",
-    image: "categorias/cat_fit_model.jpeg",
-    description: "Pequeña cantidad de músculo y forma femenina, menos músculo y menos acondicionamiento a la Bikini, equilibrio entre la parte superior e inferior, no separación en ninguna parte del cuerpo, no hombros redondos, sin grabados en las secciones medias, glúteos llenos.",
-    poses: [
-      "1. De frente",
-      "2. De espalda"
-    ],
-    suit: {
-      type: "Bikini de 2 piezas (Sin brillos)",
-      rules: "Tacón máximo 12cm (obligatorio), joyería a elección. El bañador de competencia consta de 2 piezas tipo bikini, la parte inferior no puede ser hilo o similares. No brillos."
-    }
-  }
-};
-
-function openCategoryModal(catId) {
-  const data = categoryDetails[catId];
-  if (!data) return;
-  
-  document.getElementById('modalTitle').textContent = data.title;
-  document.getElementById('modalTitle').setAttribute('data-cat-key', catId);
-  
-  const badge = document.getElementById('modalBadge');
-  badge.textContent = data.gender;
-  badge.className = 'cat-modal-badge ' + data.badgeClass;
-  
-  document.getElementById('modalDesc').textContent = data.description;
-  
-  // Render image if exists and load it dynamically
-  const imageWrap = document.getElementById('modalImageWrap');
-  const modalImg = document.getElementById('modalImage');
-  if (data.image) {
-    // Definimos los eventos ANTES de asignar el src para asegurar que se capturen correctamente
-    modalImg.onload = function() {
-      imageWrap.style.display = 'block';
-    };
-    modalImg.onerror = function() {
-      imageWrap.style.display = 'none';
-    };
-    modalImg.src = data.image;
-    modalImg.alt = data.title;
-  } else {
-    imageWrap.style.display = 'none';
-  }
-  
-  // Render poses list
-  const posesList = document.getElementById('modalPoses');
-  posesList.innerHTML = '';
-  data.poses.forEach(pose => {
-    const li = document.createElement('li');
-    li.textContent = pose;
-    posesList.appendChild(li);
-  });
-  
-  // Render suit info
-  const suitDiv = document.getElementById('modalSuit');
-  suitDiv.innerHTML = `
-    <div class="cat-modal-suit-type">${data.suit.type}</div>
-    <div class="cat-modal-suit-rules">${data.suit.rules}</div>
-  `;
-  
-  // Render height/weight classes if they exist
-  const classesSection = document.getElementById('modalClassesSection');
-  const classesDiv = document.getElementById('modalClasses');
-  if (data.classes) {
-    classesDiv.innerHTML = '';
-    data.classes.forEach(group => {
-      const groupDiv = document.createElement('div');
-      groupDiv.className = 'cat-modal-class-group';
-      
-      const title = document.createElement('div');
-      title.className = 'cat-modal-class-name';
-      title.textContent = group.name;
-      groupDiv.appendChild(title);
-      
-      const table = document.createElement('table');
-      table.className = 'cat-modal-class-table';
-      group.limits.forEach(row => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${row.height}</td>
-          <td>Límite: ${row.weight}</td>
-        `;
-        table.appendChild(tr);
-      });
-      groupDiv.appendChild(table);
-      classesDiv.appendChild(groupDiv);
-    });
-    classesSection.style.display = 'block';
-  } else {
-    classesSection.style.display = 'none';
-  }
-  
-  // Choreography section
-  const choreoSection = document.getElementById('modalChoreographySection');
-  if (data.choreography) {
-    document.getElementById('modalChoreography').textContent = data.choreography;
-    choreoSection.style.display = 'block';
-  } else {
-    choreoSection.style.display = 'none';
-  }
-  
-  const modal = document.getElementById('categoryModal');
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden'; // Lock background scrolling
-}
-
-function closeCategoryModal(e) {
-  const modal = document.getElementById('categoryModal');
-  modal.classList.remove('open');
-  document.body.style.overflow = ''; // Unlock background scrolling
-}
-
-// Datos de las subcategorías / divisiones
-const divisionDetails = {
-  pre_juvenil: {
-    title: "División Pre-Juvenil",
-    gender: "Clase Única",
-    badgeClass: "m",
-    image: "categorias/sub_pre_juvenil.jpeg",
-    description: "División de edad diseñada para los competidores más jóvenes que inician su trayectoria en el fisicoculturismo y fitness.",
-    poses: [
-      "Competidores con edad máxima a 19 años.",
-      "Esta división es de clase única.",
-      "El atleta que se inscriba en esta división puede participar de manera opcional en la división Semi Novato o Novato."
-    ],
-    suit: {
-      type: "Normativa de Vestimenta",
-      rules: "Se rige bajo el reglamento de bañador y accesorios de la categoría principal en la que se inscriba."
-    }
-  },
-  juvenil: {
-    title: "División Juvenil",
-    gender: "Clase Única",
-    badgeClass: "m",
-    image: "categorias/sub_juvenil.jpeg",
-    description: "División de edad para jóvenes atletas en etapa de desarrollo competitivo.",
-    poses: [
-      "Competidores con edad máxima a 24 años.",
-      "Esta división es de clase única.",
-      "El atleta que se inscriba en esta división puede participar de manera opcional en la división Semi Novato o Novato."
-    ],
-    suit: {
-      type: "Normativa de Vestimenta",
-      rules: "Se rige bajo el reglamento de bañador y accesorios de la categoría principal en la que se inscriba."
-    }
-  },
-  semi_novato: {
-    title: "División Semi-Novato",
-    gender: "Clase Única",
-    badgeClass: "f",
-    image: "categorias/sub_semi_novato.jpeg",
-    description: "División especial para atletas que están dando sus primeros pasos en los escenarios competitivos.",
-    poses: [
-      "Atletas que compiten por primera vez en competencias de Vikingos Classic.",
-      "Esta división es de clase única.",
-      "El atleta que se inscriba en esta división puede participar de manera opcional en las divisiónes por edad (Pre-Juvenil, Juvenil, Master)."
-    ],
-    suit: {
-      type: "Normativa de Vestimenta",
-      rules: "Se rige bajo el reglamento de bañador y accesorios de la categoría principal en la que se inscriba."
-    }
-  },
-  novato: {
-    title: "División Novato",
-    gender: "Nivel Inicial",
-    badgeClass: "f",
-    image: "categorias/sub_novato.jpeg",
-    description: "División enfocada en atletas con experiencia previa que aún no han alcanzado el primer puesto absoluto.",
-    poses: [
-      "Podrán participar en esta división los atletas que no hayan ganado el primer 1° puesto en la categoría inscrita en competencias anteriores de Vikingos Classic.",
-      "El atleta que haya participado en esta división y obtengan el 1° primer puesto automáticamente deberá inscribirse en próximas competencias de Vikingos Classic en la división Open (Avanzados).",
-      "El atleta que se inscriba en esta división puede participar de manera opcional en las división Open y/o por edad (Pre-Juvenil, Juvenil, Master) según corresponda."
-    ],
-    suit: {
-      type: "Normativa de Vestimenta",
-      rules: "Se rige bajo el reglamento de bañador y accesorios de la categoría principal en la que se inscriba."
-    }
-  },
-  master: {
-    title: "División Master Gold",
-    gender: "Clase Única",
-    badgeClass: "m",
-    image: "categorias/sub_master.jpeg",
-    description: "División de madurez muscular diseñada para competidores veteranos de alto nivel.",
-    poses: [
-      "Competidores división femenina: más de 35 años.",
-      "Competidores división masculina: más de 40 años.",
-      "Esta división es de clase única.",
-      "El atleta que se inscriba en esta división puede participar de manera opcional en la división Semi Novato, Novato y/o Open."
-    ],
-    suit: {
-      type: "Normativa de Vestimenta",
-      rules: "Se rige bajo el reglamento de bañador y accesorios de la categoría principal en la que se inscriba."
-    }
-  }
-};
-
-function openDivisionModal(divId) {
-  const data = divisionDetails[divId];
-  if (!data) return;
-  
-  document.getElementById('modalTitle').textContent = data.title;
-  
-  const badge = document.getElementById('modalBadge');
-  badge.textContent = data.gender;
-  badge.className = 'cat-modal-badge ' + data.badgeClass;
-  
-  document.getElementById('modalDesc').textContent = data.description;
-  
-  // Render image if exists
-  const imageWrap = document.getElementById('modalImageWrap');
-  const modalImg = document.getElementById('modalImage');
-  if (data.image) {
-    modalImg.onload = function() {
-      imageWrap.style.display = 'block';
-    };
-    modalImg.onerror = function() {
-      imageWrap.style.display = 'none';
-    };
-    modalImg.src = data.image;
-    modalImg.alt = data.title;
-  } else {
-    imageWrap.style.display = 'none';
-  }
-  
-  // Render rules
-  const posesList = document.getElementById('modalPoses');
-  posesList.innerHTML = '';
-  data.poses.forEach(rule => {
-    const li = document.createElement('li');
-    li.textContent = rule;
-    posesList.appendChild(li);
-  });
-  
-  // Render suit info
-  const suitDiv = document.getElementById('modalSuit');
-  suitDiv.innerHTML = `
-    <div class="cat-modal-suit-type">${data.suit.type}</div>
-    <div class="cat-modal-suit-rules">${data.suit.rules}</div>
-  `;
-  
-  // Hide choreography section for divisions
-  document.getElementById('modalChoreographySection').style.display = 'none';
-  
-  const modal = document.getElementById('categoryModal');
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-// Close modal with Escape key
-window.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeCategoryModal();
-    closeLightbox();
-  }
-});
-
-// Lightbox para Afiches del Reglamento
-function openLightbox(imgUrl, imgAlt) {
-  const lightbox = document.getElementById('imageLightbox');
-  const img = document.getElementById('lightboxImg');
-  img.src = imgUrl;
-  img.alt = imgAlt;
-  lightbox.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeLightbox() {
-  const lightbox = document.getElementById('imageLightbox');
-  lightbox.classList.remove('open');
-  document.body.style.overflow = '';
-}
-</script>
+<script src="landing.js"></script>
 
 <!-- Modal de Categoría -->
 <div class="cat-modal" id="categoryModal" onclick="closeCategoryModal(event)">

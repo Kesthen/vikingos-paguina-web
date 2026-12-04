@@ -212,6 +212,8 @@ document.addEventListener('DOMContentLoaded', () => {
   setupInscripcionForm();
   loadCompetitors();
   setupEventListeners();
+  sincronizarVistaConHash();
+  window.addEventListener('hashchange', sincronizarVistaConHash);
 });
 
 /* ==========================================================================
@@ -259,6 +261,9 @@ function activarSesionJuez(email) {
       if (document.body.classList.contains('modo-panel') && !editMode) fetchAllFromSupabase();
     }, 30000);
   }
+  if (window.location.hash === '#panel-jueces') {
+    mostrarPanelJuecesDirecto({ skipHash: true });
+  }
 }
 
 async function iniciarSesionJuez(email, password) {
@@ -295,7 +300,28 @@ async function cerrarSesionJuez() {
    NAVEGACIÓN ENTRE PÁGINA PRINCIPAL, INSCRIPCIÓN Y PANEL
    ========================================================================== */
 
-window.volverAPaginaPrincipal = function() {
+function actualizarHashVista(hash) {
+  if (window.location.hash === hash) return;
+  if (history.pushState) {
+    history.pushState(null, '', hash);
+  } else {
+    window.location.hash = hash;
+  }
+}
+
+function sincronizarVistaConHash() {
+  const hash = window.location.hash;
+  if (hash === '#inscripcion-oficial') {
+    abrirInscripcion(null, { skipHash: true });
+  } else if (hash === '#panel-jueces') {
+    if (juezAutenticado) mostrarPanelJuecesDirecto({ skipHash: true });
+    else abrirPanelJueces();
+  } else if (document.body.classList.contains('modo-inscripcion') || document.body.classList.contains('modo-panel')) {
+    volverAPaginaPrincipal({ skipHash: true });
+  }
+}
+
+window.volverAPaginaPrincipal = function(opciones = {}) {
   const p = document.getElementById('paginaPrincipal');
   const vi = document.getElementById('vistaInscripcion');
   const vp = document.getElementById('vistaPanel');
@@ -304,10 +330,13 @@ window.volverAPaginaPrincipal = function() {
   if (p) p.style.display = 'block';
   document.body.classList.remove('modo-inscripcion');
   document.body.classList.remove('modo-panel');
+  if (!opciones.skipHash && (window.location.hash === '#inscripcion-oficial' || window.location.hash === '#panel-jueces')) {
+    actualizarHashVista('#inicio');
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
-window.abrirInscripcion = function(categoria = null) {
+window.abrirInscripcion = function(categoria = null, opciones = {}) {
   const p = document.getElementById('paginaPrincipal');
   const vi = document.getElementById('vistaInscripcion');
   const vp = document.getElementById('vistaPanel');
@@ -316,6 +345,7 @@ window.abrirInscripcion = function(categoria = null) {
   if (vi) vi.style.display = 'block';
   document.body.classList.remove('modo-panel');
   document.body.classList.add('modo-inscripcion');
+  if (!opciones.skipHash) actualizarHashVista('#inscripcion-oficial');
 
   if (categoria) {
     const radio = document.querySelector(`input[name="regCategoria"][value="${categoria}"]`);
@@ -347,7 +377,7 @@ window.abrirPanelJueces = function() {
   mostrarPanelJuecesDirecto();
 };
 
-function mostrarPanelJuecesDirecto() {
+function mostrarPanelJuecesDirecto(opciones = {}) {
   const p = document.getElementById('paginaPrincipal');
   const vi = document.getElementById('vistaInscripcion');
   const vp = document.getElementById('vistaPanel');
@@ -356,6 +386,7 @@ function mostrarPanelJuecesDirecto() {
   if (vp) vp.style.display = 'block';
   document.body.classList.remove('modo-inscripcion');
   document.body.classList.add('modo-panel');
+  if (!opciones.skipHash) actualizarHashVista('#panel-jueces');
   loadCompetitors();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -615,13 +646,13 @@ function setupInscripcionForm() {
     }
 
     if (!terminosChecked) {
-      alert("Debe aceptar los términos, reglamento y condiciones de Vikingos Classic Bogotá.");
+      alert("Debe aceptar los términos, reglamento y condiciones de Vikingos Classic Cajicá.");
       return;
     }
 
     const categoria = categoriaRadio.value;
     const division = divisionRadio.value;
-    const radicadoCode = `VK-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const radicadoCode = `VK-2027-${Math.floor(1000 + Math.random() * 9000)}`;
     // El número oficial lo asignan los jueces en el pesaje
     const nuevoCompetidor = {
       numero: null,
@@ -725,7 +756,7 @@ function setupInscripcionForm() {
 
 function mostrarTicketAtleta(atleta) {
   const modal = document.getElementById('registroModal');
-  document.getElementById('ticketRadicado').textContent = atleta.radicado || 'VK-2026-OFICIAL';
+  document.getElementById('ticketRadicado').textContent = atleta.radicado || 'VK-2027-OFICIAL';
   document.getElementById('ticketNombre').textContent = atleta.nombre;
   document.getElementById('ticketCedula').textContent = atleta.cedula;
   document.getElementById('ticketCategoria').textContent = formatearNombreCategoria(atleta.categoria);
@@ -1247,14 +1278,16 @@ function actualizarDashboardFinanciero(competidores, conteo) {
   const statOnline = document.getElementById('statOnlinePendientes');
   if (!statTotal || !statEnSitio || !statRecaudado) return;
 
-  const costoInscripcion = 200000;
+  const COSTO_PREINSCRIPCION = 280000;
+  const COSTO_ORDINARIA = 300000;
   let totalEnSitio = 0;
   let totalRecaudado = 0;
   let onlinePendientes = 0;
 
   competidores.forEach(comp => {
     if (comp.asistencia === 'Pesado' || comp.asistencia === 'En fila') totalEnSitio++;
-    if (comp.pago === 'Pagado Online' || comp.pago === 'Pagado Efectivo') totalRecaudado += costoInscripcion;
+    if (comp.pago === 'Pagado Online') totalRecaudado += COSTO_PREINSCRIPCION;
+    else if (comp.pago === 'Pagado Efectivo') totalRecaudado += COSTO_ORDINARIA;
     if (esInscripcionOnline(comp) && faltantesCompetidor(comp, conteo).length) onlinePendientes++;
   });
 

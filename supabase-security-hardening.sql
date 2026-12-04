@@ -41,7 +41,7 @@ with check (
   and nullif(btrim(ciudad), '') is not null
   and categoria in (
     'fit_model', 'bikini', 'wellness', 'figure', 'womans_physique',
-    'classic_physique', 'mens_physique', 'bodybuilding'
+    'classic_physique', 'mens_physique', 'bodybuilding', 'wheelchair'
   )
   and division in ('Prejuvenil', 'Juvenil', 'Semi-novatos', 'Novato', 'Avanzado', 'Master')
   and pago = 'Pendiente'

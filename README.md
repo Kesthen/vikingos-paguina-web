@@ -1,33 +1,32 @@
-# Vikingos Classic Bogotá
+# Vikingos Classic Cajicá
 
-Sitio estático para presentar el evento Vikingos Classic 2026, recibir inscripciones y administrar competidores y clasificaciones desde el panel de jueces.
+Sitio estático para presentar el evento Vikingos Classic Cajicá 2027 (5 de junio de 2027), recibir inscripciones y administrar competidores y clasificaciones desde el panel de jueces.
 
 ## Estructura del repositorio
 
 ```text
-index.html                    Portada, inscripción y panel de jueces
-styles.css                    Estilos del formulario y del panel
-script.js                     Navegación, inscripciones, Supabase y clasificaciones
-assets/                        Imágenes, logos, pagos y video
-categorias/                    Imágenes de categorías y divisiones
-galeria/                       Fotos y videos de la galería
-reglamento/                    Imágenes del reglamento
-legacy/index.js                Implementación anterior, no cargada por el sitio actual
-tools/remove_emojis.py         Utilidad manual para quitar emojis del código
+index.html                    Estructura HTML de portada, inscripción y panel de jueces
+landing.css                   Estilos de la portada pública y modales de categorías
+landing.js                    Interactividad de portada, contador, galería y modales
+styles.css                    Estilos del formulario de inscripción y del panel de jueces
+script.js                     Navegación (#hash), inscripciones, Supabase y clasificaciones
+assets/                       Imágenes, logos, pagos y video
+categorias/                   Imágenes de categorías y divisiones
+galeria/                      Fotos y videos de la galería
+reglamento/                   Imágenes del reglamento
+legacy/index.js               Implementación anterior, no cargada por el sitio actual
+tools/remove_emojis.py        Utilidad manual para quitar emojis del código
 supabase-security-hardening.sql Políticas de acceso para Supabase
 _redirects                    Redirección del dominio netlify.app al dominio público
 ```
 
-La portada usa estilos y algunos manejadores directamente en `index.html`. El formulario y el panel usan `styles.css` y `script.js`. Las carpetas `categorias/`, `galeria/` y `reglamento/` ya separan los medios por función. El sitio no tiene paso de compilación ni dependencias npm: Netlify sirve los archivos estáticos.
+La portada usa `landing.css` y `landing.js`. El formulario y el panel usan `styles.css` y `script.js`. Las carpetas `categorias/`, `galeria/` y `reglamento/` ya separan los medios por función. El sitio no tiene paso de compilación ni dependencias npm: Netlify sirve los archivos estáticos.
 
 ## Páginas y recorridos
 
-- **Portada pública:** `index.html` presenta el evento, las categorías, la galería, el reglamento y la información de inscripción.
-- **Formulario propio:** el botón «Acceder al formulario» abre la vista de inscripción incluida en el mismo `index.html`. El formulario guarda competidores en Supabase y sube archivos al bucket privado `inscripciones`.
-- **Formulario de Google:** el botón «Inscríbete ahora» de la portada abre [`https://forms.gle/aFEUgWzPXxUtX6jh8`](https://forms.gle/aFEUgWzPXxUtX6jh8). El repositorio solo contiene el enlace; las preguntas y el destino de las respuestas se administran en Google Forms/Sheets.
-- **Jueces:** el botón «Jueces» abre el inicio de sesión. Las cuentas usan Supabase Auth; el panel comprueba el permiso mediante la función RPC `es_juez`.
-
-El formulario de Google y el formulario propio de la página son dos recorridos separados. Si se cambia cuál debe usar el público, actualizar el enlace o la acción correspondiente en `index.html`.
+- **Portada pública:** `index.html` presenta el evento, las categorías, la galería, el reglamento y la información de inscripción (`$280.000` pre-inscripción / `$300.000` ordinaria).
+- **Formulario propio (`#inscripcion-oficial`):** los botones «Inscríbete ahora» y «Acceder al formulario» abren la vista de inscripción incluida en `index.html`. El formulario guarda competidores en Supabase y sube archivos al bucket privado `inscripciones`.
+- **Jueces (`#panel-jueces`):** el botón «Jueces» abre el inicio de sesión. Las cuentas usan Supabase Auth; el panel comprueba el permiso mediante la función RPC `es_juez`.
 
 ## Probar localmente
 

@@ -1,23 +1,21 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
-
 /* ==========================================================================
    VIKINGOS CLASSIC BOGOTÁ - ESTILOS PREMIUM
    ========================================================================== */
 
 :root {
-  --bg-primary: #0a0b0e;
-  --bg-secondary: #12141a;
-  --bg-card: rgba(24, 27, 36, 0.65);
-  --bg-input: rgba(14, 16, 21, 0.8);
-  --border-color: rgba(190, 91, 84, 0.25);
-  --border-glow: rgba(205, 111, 103, 0.38);
-  --primary-red: #a94f4a;
-  --primary-light: #d17a73;
-  --primary-glow: rgba(190, 91, 84, 0.28);
-  --gold-accent: #d0a85f;
-  --gold-glow: rgba(208, 168, 95, 0.24);
-  --text-main: #f0f2f5;
-  --text-muted: #a1a6b4;
+  --bg-primary: #060606;
+  --bg-secondary: #0f1014;
+  --bg-card: rgba(18, 19, 24, 0.78);
+  --bg-input: rgba(11, 12, 16, 0.88);
+  --border-color: rgba(201, 168, 76, 0.22);
+  --border-glow: rgba(192, 57, 43, 0.45);
+  --primary-red: #C0392B;
+  --primary-light: #E74C3C;
+  --primary-glow: rgba(192, 57, 43, 0.28);
+  --gold-accent: #C9A84C;
+  --gold-glow: rgba(201, 168, 76, 0.24);
+  --text-main: #EDE8DF;
+  --text-muted: #9a9da8;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -38,12 +36,6 @@
   --gold-glow: rgba(179, 135, 63, 0.15);
   --text-main: #12141a;
   --text-muted: #5a6070;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 :focus-visible {
