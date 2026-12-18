@@ -853,7 +853,7 @@ const divisionDetails = {
   },
   natural: {
     title: "División Natural (Nueva 2027)",
-    gender: "Abierta",
+    gender: "Todas las Categorías · Abierta",
     badgeClass: "m",
     image: "assets/promo_natural_2027.jpg",
     description: "Nueva división oficial lanzada para la temporada 2027. Aplica a todas las categorías del campeonato para atletas que compiten de forma natural.",
