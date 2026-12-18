@@ -228,7 +228,7 @@ const HERO_SLIDES = [
     titleHtml: '<span class="outline">VIKINGOS</span><br/>CLASSIC',
     sub: 'Fisicoculturismo & Fitness',
     slogan: '"Al mejor estilo vikingo"',
-    cells: ['5 de Junio', '2027', 'Cajicá, Colombia'],
+    cells: ['12 y 13 de Junio', '2027', 'Cajicá, Colombia'],
     primaryText: 'Inscríbete ahora',
     primaryAction: () => { if (typeof abrirInscripcion === 'function') abrirInscripcion(); },
     secondaryText: 'Ver detalles',
@@ -453,7 +453,7 @@ function toggleMenu() {
   else closeDialogFocus();
 }
 function tick() {
-  const target = new Date('2027-06-05T16:00:00Z');
+  const target = new Date('2027-06-12T16:00:00Z');
   const now = new Date();
   const diff = target - now;
   if (diff <= 0) { ['cd-d', 'cd-h', 'cd-m', 'cd-s'].forEach(id => document.getElementById(id).textContent = '00'); return; }

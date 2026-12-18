@@ -1,6 +1,6 @@
 # Vikingos Classic Cajicá
 
-Sitio estático para presentar el evento Vikingos Classic Cajicá 2027 (5 de junio de 2027), recibir inscripciones y administrar competidores y clasificaciones desde el panel de jueces.
+Sitio estático para presentar el evento Vikingos Classic Cajicá 2027 (12 y 13 de junio de 2027), recibir inscripciones y administrar competidores y clasificaciones desde el panel de jueces.
 
 ## Estructura del repositorio
 
