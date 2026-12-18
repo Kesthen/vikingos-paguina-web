@@ -200,6 +200,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Si un juez ya había iniciado sesión en este navegador, se restaura
       restaurarSesionJuez();
+
+      // Si regresa desde el enlace de recuperación de contraseña en su correo
+      supabaseClient.auth.onAuthStateChange((event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          mostrarCambioPasswordModal();
+        }
+      });
     } else {
       console.warn("SDK de Supabase no disponible. Usando almacenamiento local.");
       setEstadoNube(false, 'No cargó la librería de Supabase');
@@ -398,17 +405,151 @@ window.inscribirmeDesdeModal = function() {
   abrirInscripcion(catKey);
 };
 
+function mostrarCambioPasswordModal() {
+  const modal = document.getElementById('adminLoginModal');
+  const loginBox = document.getElementById('loginFormBox');
+  const nuevaBox = document.getElementById('nuevaPasswordBox');
+  const subtitle = document.getElementById('adminLoginSubtitle');
+  const errEl = document.getElementById('nuevaPasswordError');
+  if (loginBox) loginBox.style.display = 'none';
+  if (nuevaBox) nuevaBox.style.display = 'block';
+  if (subtitle) subtitle.textContent = 'Define tu nueva contraseña de juez';
+  if (errEl) errEl.style.display = 'none';
+  if (modal) modal.style.display = 'flex';
+}
+
 function setupTabs() {
   const adminLoginModal = document.getElementById('adminLoginModal');
   const btnCancelarAdminLogin = document.getElementById('btnCancelarAdminLogin');
   const btnIngresarAdmin = document.getElementById('btnIngresarAdmin');
+  const btnOlvidePassword = document.getElementById('btnOlvidePassword');
   const adminEmail = document.getElementById('adminEmail');
   const adminPassword = document.getElementById('adminPassword');
   const adminLoginError = document.getElementById('adminLoginError');
+  const adminLoginInfo = document.getElementById('adminLoginInfo');
+  const btnCancelarNuevaPassword = document.getElementById('btnCancelarNuevaPassword');
+  const btnGuardarNuevaPassword = document.getElementById('btnGuardarNuevaPassword');
 
   if (btnCancelarAdminLogin) {
     btnCancelarAdminLogin.addEventListener('click', () => {
       adminLoginModal.style.display = 'none';
+    });
+  }
+
+  document.querySelectorAll('.btn-toggle-pass').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-toggle-pass');
+      const input = targetId ? document.getElementById(targetId) : null;
+      if (!input) return;
+      const mostrar = input.type === 'password';
+      input.type = mostrar ? 'text' : 'password';
+      btn.setAttribute('aria-pressed', String(mostrar));
+      btn.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+      btn.innerHTML = mostrar
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+    });
+  });
+
+  if (btnOlvidePassword) {
+    btnOlvidePassword.addEventListener('click', async () => {
+      if (adminLoginError) adminLoginError.style.display = 'none';
+      if (adminLoginInfo) adminLoginInfo.style.display = 'none';
+      const email = adminEmail ? adminEmail.value.trim() : '';
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        if (adminLoginError) {
+          adminLoginError.textContent = 'Escribe primero tu correo de juez para enviarte el enlace de recuperación.';
+          adminLoginError.style.display = 'block';
+        }
+        if (adminEmail) adminEmail.focus();
+        return;
+      }
+      if (!supabaseClient) {
+        if (adminLoginError) {
+          adminLoginError.textContent = 'No hay conexión con la base de datos.';
+          adminLoginError.style.display = 'block';
+        }
+        return;
+      }
+      btnOlvidePassword.disabled = true;
+      btnOlvidePassword.textContent = 'Enviando enlace...';
+      try {
+        const redirectTo = window.location.origin + window.location.pathname + '#panel-jueces';
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
+        if (error) throw error;
+        if (adminLoginInfo) {
+          adminLoginInfo.textContent = 'Listo: revisa tu correo y abre el enlace para definir tu nueva contraseña.';
+          adminLoginInfo.style.display = 'block';
+        }
+      } catch (err) {
+        if (adminLoginError) {
+          adminLoginError.textContent = err?.message || 'No se pudo enviar el correo de recuperación.';
+          adminLoginError.style.display = 'block';
+        }
+      } finally {
+        btnOlvidePassword.disabled = false;
+        btnOlvidePassword.textContent = '¿Olvidaste tu contraseña?';
+      }
+    });
+  }
+
+  if (btnCancelarNuevaPassword) {
+    btnCancelarNuevaPassword.addEventListener('click', () => {
+      const loginBox = document.getElementById('loginFormBox');
+      const nuevaBox = document.getElementById('nuevaPasswordBox');
+      const subtitle = document.getElementById('adminLoginSubtitle');
+      if (nuevaBox) nuevaBox.style.display = 'none';
+      if (loginBox) loginBox.style.display = 'block';
+      if (subtitle) subtitle.textContent = 'Ingrese con su cuenta de juez';
+      adminLoginModal.style.display = 'none';
+    });
+  }
+
+  if (btnGuardarNuevaPassword) {
+    btnGuardarNuevaPassword.addEventListener('click', async () => {
+      const p1 = document.getElementById('nuevaPasswordInput')?.value || '';
+      const p2 = document.getElementById('confirmarPasswordInput')?.value || '';
+      const errEl = document.getElementById('nuevaPasswordError');
+      if (errEl) errEl.style.display = 'none';
+      if (p1.length < 6) {
+        if (errEl) { errEl.textContent = 'La contraseña debe tener al menos 6 caracteres.'; errEl.style.display = 'block'; }
+        return;
+      }
+      if (p1 !== p2) {
+        if (errEl) { errEl.textContent = 'Las contraseñas no coinciden.'; errEl.style.display = 'block'; }
+        return;
+      }
+      btnGuardarNuevaPassword.disabled = true;
+      btnGuardarNuevaPassword.textContent = 'Guardando...';
+      try {
+        const { data, error } = await supabaseClient.auth.updateUser({ password: p1 });
+        if (error) throw error;
+        const loginBox = document.getElementById('loginFormBox');
+        const nuevaBox = document.getElementById('nuevaPasswordBox');
+        const subtitle = document.getElementById('adminLoginSubtitle');
+        if (nuevaBox) nuevaBox.style.display = 'none';
+        if (loginBox) loginBox.style.display = 'block';
+        if (subtitle) subtitle.textContent = 'Ingrese con su cuenta de juez';
+        if (await verificarJuez()) {
+          activarSesionJuez(data?.user?.email || '');
+          adminLoginModal.style.display = 'none';
+          mostrarPanelJuecesDirecto();
+          showToast('Contraseña actualizada correctamente');
+        } else {
+          if (adminLoginInfo) {
+            adminLoginInfo.textContent = 'Contraseña actualizada. Ahora inicia sesión.';
+            adminLoginInfo.style.display = 'block';
+          }
+        }
+      } catch (err) {
+        if (errEl) {
+          errEl.textContent = err?.message || 'No se pudo actualizar la contraseña.';
+          errEl.style.display = 'block';
+        }
+      } finally {
+        btnGuardarNuevaPassword.disabled = false;
+        btnGuardarNuevaPassword.textContent = 'Guardar contraseña';
+      }
     });
   }
 

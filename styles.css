@@ -79,6 +79,66 @@
   box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.25) !important;
 }
 
+.btn-forgot-pass {
+  background: none;
+  border: none;
+  padding: 4px 0;
+  color: var(--gold-accent);
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.btn-forgot-pass:hover {
+  color: var(--text-main);
+}
+
+.password-field-wrap {
+  position: relative;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.password-field-wrap input {
+  width: 100%;
+  padding-right: 44px !important;
+  margin-bottom: 0 !important;
+}
+
+.btn-toggle-pass {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+
+.btn-toggle-pass:hover {
+  color: var(--gold-accent);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn-toggle-pass svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

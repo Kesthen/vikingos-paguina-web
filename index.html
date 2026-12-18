@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="landing.css?v=202709"/>
 
   <!-- Estilos del Formulario Oficial de Inscripción y Panel de Jueces -->
-  <link rel="stylesheet" href="styles.css?v=202701">
+  <link rel="stylesheet" href="styles.css?v=202703">
 </head>
 
 <body>
@@ -1531,15 +1531,45 @@
     <div class="modal-card" style="max-width: 400px; text-align: center;">
       <div class="modal-header">
         <h3 id="adminLoginTitle">Acceso Restringido</h3>
-        <p>Ingrese con su cuenta de juez</p>
+        <p id="adminLoginSubtitle">Ingrese con su cuenta de juez</p>
       </div>
       <div style="padding: 20px;">
-        <input type="email" id="adminEmail" placeholder="Correo" autocomplete="username" inputmode="email" style="width: 100%; margin-bottom: 10px;">
-        <input type="password" id="adminPassword" placeholder="Contraseña" autocomplete="current-password" style="width: 100%; margin-bottom: 15px;">
-        <p id="adminLoginError" style="color: #ff3333; font-size: 13px; display: none; margin-bottom: 10px;">Correo o contraseña incorrectos.</p>
-        <div style="display: flex; gap: 10px; justify-content: center;">
-          <button type="button" class="btn-close-modal" id="btnCancelarAdminLogin" style="background-color: #555;">Cancelar</button>
-          <button type="button" class="btn-epic-submit" id="btnIngresarAdmin" style="padding: 10px 20px; font-size: 16px;">Ingresar</button>
+        <div id="loginFormBox">
+          <input type="email" id="adminEmail" placeholder="Correo" autocomplete="username" inputmode="email" style="width: 100%; margin-bottom: 10px;">
+          <div class="password-field-wrap">
+            <input type="password" id="adminPassword" placeholder="Contraseña" autocomplete="current-password">
+            <button type="button" class="btn-toggle-pass" data-toggle-pass="adminPassword" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div style="text-align: right; margin-bottom: 14px;">
+            <button type="button" id="btnOlvidePassword" class="btn-forgot-pass">¿Olvidaste tu contraseña?</button>
+          </div>
+          <p id="adminLoginError" style="color: #ff6b6b; font-size: 13px; display: none; margin-bottom: 10px;">Correo o contraseña incorrectos.</p>
+          <p id="adminLoginInfo" style="color: #4ade80; font-size: 13px; display: none; margin-bottom: 10px;"></p>
+          <div style="display: flex; gap: 10px; justify-content: center;">
+            <button type="button" class="btn-close-modal" id="btnCancelarAdminLogin" style="background-color: #555;">Cancelar</button>
+            <button type="button" class="btn-epic-submit" id="btnIngresarAdmin" style="padding: 10px 20px; font-size: 16px;">Ingresar</button>
+          </div>
+        </div>
+        <div id="nuevaPasswordBox" style="display: none;">
+          <div class="password-field-wrap">
+            <input type="password" id="nuevaPasswordInput" placeholder="Nueva contraseña (mín. 6 caracteres)" autocomplete="new-password">
+            <button type="button" class="btn-toggle-pass" data-toggle-pass="nuevaPasswordInput" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="password-field-wrap" style="margin-bottom: 14px;">
+            <input type="password" id="confirmarPasswordInput" placeholder="Confirmar nueva contraseña" autocomplete="new-password">
+            <button type="button" class="btn-toggle-pass" data-toggle-pass="confirmarPasswordInput" aria-label="Mostrar contraseña" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <p id="nuevaPasswordError" style="color: #ff6b6b; font-size: 13px; display: none; margin-bottom: 10px;"></p>
+          <div style="display: flex; gap: 10px; justify-content: center;">
+            <button type="button" class="btn-close-modal" id="btnCancelarNuevaPassword" style="background-color: #555;">Cancelar</button>
+            <button type="button" class="btn-epic-submit" id="btnGuardarNuevaPassword" style="padding: 10px 20px; font-size: 16px;">Guardar contraseña</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1667,6 +1697,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <!-- Script Principal del Sistema -->
-  <script src="script.js?v=202701"></script>
+  <script src="script.js?v=202703"></script>
 </body>
 </html>
