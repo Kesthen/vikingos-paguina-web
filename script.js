@@ -207,6 +207,25 @@ document.addEventListener('DOMContentLoaded', () => {
           mostrarCambioPasswordModal();
         }
       });
+
+      // Si el enlace de recuperación expiró o fue inválido, mostrar aviso en el modal
+      if (window.location.hash && window.location.hash.includes('error=')) {
+        const params = new URLSearchParams(window.location.hash.slice(1));
+        const errCode = params.get('error_code');
+        const errDesc = params.get('error_description');
+        if (errCode || errDesc) {
+          const modal = document.getElementById('adminLoginModal');
+          const errEl = document.getElementById('adminLoginError');
+          if (errEl) {
+            errEl.textContent = errCode === 'otp_expired'
+              ? 'El enlace de recuperación ya expiró o fue usado. Solicita uno nuevo con «¿Olvidaste tu contraseña?».'
+              : decodeURIComponent(String(errDesc).replace(/\+/g, ' '));
+            errEl.style.display = 'block';
+          }
+          if (modal) modal.style.display = 'flex';
+          history.replaceState(null, '', window.location.pathname);
+        }
+      }
     } else {
       console.warn("SDK de Supabase no disponible. Usando almacenamiento local.");
       setEstadoNube(false, 'No cargó la librería de Supabase');
