@@ -3,6 +3,120 @@ const supabaseUrl = "https://djceavyhjkrqvsvellke.supabase.co";
 const supabaseAnonKey = "sb_publishable_WT7LbFYCjIAWTo__N360KQ_Erdh1-Y8";
 
 let supabaseClient = null;
+let edicionActiva = '2027-1';
+let edicionVista = '2027-1';
+let participacionPreviaCache = {};
+
+function getCompetidoresEdicion(edicion = edicionVista) {
+  return getCompetidores().filter(c => (c.edicion || edicionActiva) === edicion);
+}
+
+function siguienteEdicionSugerida(actual) {
+  const m = String(actual || '').match(/^(\d{4})-(\d+)$/);
+  const anioActual = new Date().getFullYear();
+  if (!m) return `${anioActual}-1`;
+  const anio = parseInt(m[1], 10);
+  const num = parseInt(m[2], 10);
+  if (anio < anioActual) return `${anioActual}-1`;
+  return `${anio}-${num + 1}`;
+}
+
+function actualizarUIEdicion() {
+  const badge = document.getElementById('edicionActivaFormBadge');
+  if (badge) badge.textContent = `Edición ${edicionActiva}`;
+  actualizarSelectorEdiciones();
+}
+
+function actualizarSelectorEdiciones() {
+  const sel = document.getElementById('selectorEdicionPanel');
+  if (!sel) return;
+  const set = new Set([edicionActiva, edicionVista]);
+  getCompetidores().forEach(c => {
+    if (c.edicion) set.add(c.edicion);
+  });
+  const lista = Array.from(set).sort((a, b) => b.localeCompare(a));
+  sel.innerHTML = '';
+  lista.forEach(ed => {
+    const opt = document.createElement('option');
+    opt.value = ed;
+    opt.textContent = ed === edicionActiva ? `${ed} (Activa)` : ed;
+    if (ed === edicionVista) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+async function cargarConfigEvento() {
+  if (!supabaseClient) return;
+  try {
+    const { data, error } = await supabaseClient
+      .from('config_evento')
+      .select('edicion_activa')
+      .eq('id', 1)
+      .maybeSingle();
+    if (!error && data?.edicion_activa) {
+      const cambio = data.edicion_activa !== edicionActiva;
+      edicionActiva = data.edicion_activa;
+      if (cambio || !edicionVista) edicionVista = edicionActiva;
+      actualizarUIEdicion();
+      if (document.body.classList.contains('modo-panel')) loadCompetitors();
+    }
+  } catch (e) {
+    console.warn('No se pudo leer config_evento (usando edición por defecto):', e);
+  }
+}
+
+async function cambiarEdicionActivaEnNube(nuevaEdicion) {
+  if (!supabaseClient || !juezAutenticado) {
+    showToast('Inicia sesión como juez para cambiar la edición activa', 'error');
+    return false;
+  }
+  const { error } = await supabaseClient
+    .from('config_evento')
+    .upsert({ id: 1, edicion_activa: nuevaEdicion, updated_at: new Date().toISOString() });
+  if (error) {
+    showToast(`No se pudo actualizar la edición: ${mensajeErrorNube(error)}`, 'error');
+    return false;
+  }
+  edicionActiva = nuevaEdicion;
+  edicionVista = nuevaEdicion;
+  actualizarUIEdicion();
+  loadCompetitors();
+  const tabClas = document.getElementById('tablasClasificacion');
+  if (tabClas) tabClas.innerHTML = '<div class="pv-empty"><p>Presiona "Generar Clasificación" para comenzar</p></div>';
+  renderAvisoPendientes([]);
+  showToast(`Nueva competencia activa: ${nuevaEdicion}`);
+  return true;
+}
+
+async function verificarParticipacionPrevia(cedula) {
+  const ced = String(cedula || '').trim();
+  if (!ced) return { ya_participo: false, ultima_edicion: null };
+  if (participacionPreviaCache[ced]) return participacionPreviaCache[ced];
+
+  if (supabaseClient) {
+    try {
+      const { data, error } = await supabaseClient.rpc('verificar_participacion_previa', {
+        p_cedula: ced,
+        p_edicion_actual: edicionActiva
+      });
+      if (!error && data && typeof data.ya_participo === 'boolean') {
+        participacionPreviaCache[ced] = data;
+        return data;
+      }
+    } catch (e) {
+      console.warn('No se pudo verificar participación previa en nube:', e);
+    }
+  }
+
+  const previoLocal = getCompetidores().find(
+    c => String(c.cedula || '').trim() === ced && (c.edicion || edicionActiva) !== edicionActiva
+  );
+  const res = {
+    ya_participo: !!previoLocal,
+    ultima_edicion: previoLocal?.edicion || null
+  };
+  return res;
+}
 
 // Estado de la conexión con la nube (se muestra en el panel de jueces)
 function setEstadoNube(ok, detalle) {
@@ -197,6 +311,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof window.supabase !== 'undefined') {
       supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
       console.log("Supabase conectado correctamente.");
+
+      // Cargar edición activa configurada en la nube
+      cargarConfigEvento();
 
       // Si un juez ya había iniciado sesión en este navegador, se restaura
       restaurarSesionJuez();
@@ -604,6 +721,39 @@ function setupTabs() {
 
   const btnCerrarSesion = document.getElementById('btnCerrarSesion');
   if (btnCerrarSesion) btnCerrarSesion.addEventListener('click', cerrarSesionJuez);
+
+  const selectorEdicion = document.getElementById('selectorEdicionPanel');
+  if (selectorEdicion) {
+    selectorEdicion.addEventListener('change', () => {
+      edicionVista = selectorEdicion.value || edicionActiva;
+      loadCompetitors();
+      const tabClas = document.getElementById('tablasClasificacion');
+      if (tabClas) tabClas.innerHTML = '<div class="pv-empty"><p>Presiona "Generar Clasificación" para ver esta edición</p></div>';
+    });
+  }
+
+  const btnNuevaEdicion = document.getElementById('btnNuevaEdicion');
+  if (btnNuevaEdicion) {
+    btnNuevaEdicion.addEventListener('click', async () => {
+      const sugerida = siguienteEdicionSugerida(edicionActiva);
+      const entrada = prompt(
+        `Edición actual: ${edicionActiva}\n\nEscribe el código de la nueva competencia (formato Año-Número, ej: ${sugerida}).\nLos atletas anteriores quedarán guardados en su edición y la lista iniciará limpia para la nueva competencia:`,
+        sugerida
+      );
+      if (!entrada) return;
+      const limpia = entrada.trim();
+      if (!/^\d{4}-\d{1,2}$/.test(limpia)) {
+        showToast('Usa el formato Año-Número, por ejemplo 2027-2', 'error');
+        return;
+      }
+      if (limpia === edicionActiva) {
+        showToast(`La edición ${limpia} ya es la activa`, 'warning');
+        return;
+      }
+      await cambiarEdicionActivaEnNube(limpia);
+    });
+  }
+  actualizarUIEdicion();
 }
 
 /* ==========================================================================
@@ -803,6 +953,51 @@ function setupInscripcionForm() {
     }
   }
 
+  const regCedulaInput = document.getElementById('regCedula');
+  const avisoSemiNovato = document.getElementById('avisoSemiNovato');
+  const semiNovatoRadio = document.querySelector('input[name="regDivision"][value="Semi-novatos"]');
+  const semiNovatoCard = semiNovatoRadio ? semiNovatoRadio.closest('.option-card') : null;
+
+  async function evaluarElegibilidadSemiNovato() {
+    const ced = regCedulaInput ? regCedulaInput.value.trim() : '';
+    if (!ced) {
+      if (avisoSemiNovato) { avisoSemiNovato.style.display = 'none'; avisoSemiNovato.textContent = ''; }
+      if (semiNovatoCard) semiNovatoCard.classList.remove('division-bloqueada');
+      if (semiNovatoRadio) semiNovatoRadio.disabled = false;
+      return { ya_participo: false };
+    }
+    const res = await verificarParticipacionPrevia(ced);
+    if (res.ya_participo) {
+      const edTexto = res.ultima_edicion ? ` (${res.ultima_edicion})` : '';
+      const msg = `Tu cédula ya registra participación en una edición anterior${edTexto}. La división Semi-Novato es exclusiva para atletas que compiten por primera vez en Vikingos Classic; selecciona Novato, Avanzado u otra división.`;
+      if (avisoSemiNovato) {
+        avisoSemiNovato.textContent = msg;
+        avisoSemiNovato.style.display = 'block';
+      }
+      if (semiNovatoCard) semiNovatoCard.classList.add('division-bloqueada');
+      if (semiNovatoRadio) {
+        if (semiNovatoRadio.checked) semiNovatoRadio.checked = false;
+        semiNovatoRadio.disabled = true;
+      }
+    } else {
+      if (avisoSemiNovato) { avisoSemiNovato.style.display = 'none'; avisoSemiNovato.textContent = ''; }
+      if (semiNovatoCard) semiNovatoCard.classList.remove('division-bloqueada');
+      if (semiNovatoRadio) semiNovatoRadio.disabled = false;
+    }
+    return res;
+  }
+
+  if (regCedulaInput) {
+    regCedulaInput.addEventListener('blur', evaluarElegibilidadSemiNovato);
+  }
+  if (semiNovatoCard) {
+    semiNovatoCard.addEventListener('click', () => {
+      if (semiNovatoRadio && semiNovatoRadio.disabled && avisoSemiNovato) {
+        avisoSemiNovato.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  }
+
   // Envío del formulario oficial de inscripción
   formInscripcion.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -851,6 +1046,16 @@ function setupInscripcionForm() {
       return;
     }
 
+    if (divisionRadio.value === 'Semi-novatos') {
+      const prev = await evaluarElegibilidadSemiNovato();
+      if (prev.ya_participo) {
+        const cont = document.getElementById('divisionOptionsContainer');
+        const edTxt = prev.ultima_edicion ? ` (${prev.ultima_edicion})` : '';
+        mostrarErrorFormulario(`No puedes inscribirte en Semi-Novato porque tu cédula ya participó anteriormente${edTxt}. Esta división es solo para competidores por primera vez.`, cont);
+        return;
+      }
+    }
+
     if (!comprobanteArchivo.nombre) {
       const dz = document.getElementById('comprobanteDropzone');
       mostrarErrorFormulario('Es obligatorio adjuntar el comprobante de pago (imagen o PDF) para validar tu inscripción.', dz);
@@ -867,6 +1072,7 @@ function setupInscripcionForm() {
     const radicadoCode = `VK-2027-${Math.floor(1000 + Math.random() * 9000)}`;
     // El número oficial lo asignan los jueces en el pesaje
     const nuevoCompetidor = {
+      edicion: edicionActiva,
       numero: null,
       nombre: nombre,
       cedula: cedula,
@@ -1214,12 +1420,14 @@ function clasificarAutomaticamente() {
 }
 
 async function clasificarTodos() {
-  const competidores = getCompetidores();
-  if (!competidores.length) { showToast('No hay competidores', 'warning'); return; }
-  if (!confirm("¿Clasificar automáticamente TODOS los competidores?\nEsta acción actualizará solo las subdivisiones.")) return;
+  const todos = getCompetidores();
+  const competidores = getCompetidoresEdicion();
+  if (!competidores.length) { showToast(`No hay competidores en la edición ${edicionVista}`, 'warning'); return; }
+  if (!confirm(`¿Clasificar automáticamente los competidores de la edición ${edicionVista}?\nEsta acción actualizará solo las subdivisiones.`)) return;
 
   let erroresCalculo = 0;
-  const cambios = competidores.map(async c => {
+  const cambios = todos.map(async c => {
+    if ((c.edicion || edicionActiva) !== edicionVista) return { ok: true, competidor: c, cambiado: false };
     const res = calcularSubdivision(c.categoria, c.division, aNumero(c.peso), aNumero(c.estatura));
     if (res.error) { erroresCalculo++; return { ok: true, competidor: c, cambiado: false }; }
     const sub = res.subdivision || 'No aplica';
@@ -1333,7 +1541,11 @@ async function handleFormSubmit() {
   // Número duplicado: solo bloquea si es otra persona (distinta cédula)
   // Un mismo atleta puede usar el mismo número en varias categorías/divisiones
   const competidores = getCompetidores();
+  const edicionObjetivo = editMode ? ((competidores[editId] && competidores[editId].edicion) || edicionVista) : edicionVista;
+  competidorData.edicion = edicionObjetivo;
+
   const duplicado = competidores.find((c, i) =>
+    (c.edicion || edicionActiva) === edicionObjetivo &&
     String(c.numero).trim() === competidorData.numero &&
     String(c.cedula).trim() !== competidorData.cedula &&
     (!editMode || i !== editId)
@@ -1343,8 +1555,9 @@ async function handleFormSubmit() {
     return;
   }
 
-  // Evitar duplicado exacto: misma cédula + misma categoría + misma división
+  // Evitar duplicado exacto: misma cédula + misma categoría + misma división en esta edición
   const duplicadoExacto = competidores.find((c, i) =>
+    (c.edicion || edicionActiva) === edicionObjetivo &&
     String(c.cedula).trim() === competidorData.cedula &&
     claveCategoria(c.categoria) === competidorData.categoria &&
     normalizarDivision(c.division) === competidorData.division &&
@@ -1471,13 +1684,18 @@ function comprimirImagen(file, maxLado = 1400, calidad = 0.72) {
 
 // ─── LISTA DE COMPETIDORES ────────────────────────────────
 function loadCompetitors() {
-  const competidores = getCompetidores();
+  const todos = getCompetidores();
+  const competidores = todos.filter(c => (c.edicion || edicionActiva) === edicionVista);
   const tbody = document.querySelector('#competidorTable tbody');
   if (!tbody) return;
   const conteo = contarNumeros(competidores);
   tbody.innerHTML = '';
 
-  competidores.forEach((data, index) => addRowToTable(data, index, conteo));
+  todos.forEach((data, fullIndex) => {
+    if ((data.edicion || edicionActiva) !== edicionVista) return;
+    addRowToTable(data, fullIndex, conteo);
+  });
+  actualizarSelectorEdiciones();
   actualizarDashboardFinanciero(competidores, conteo);
   actualizarChipsFiltro(competidores, conteo);
   filtrarTabla();
@@ -1765,21 +1983,21 @@ function resetForm() {
 function hoy() { return new Date().toISOString().split('T')[0]; }
 
 function exportarJson() {
-  const competidores = getCompetidores();
-  if (!competidores.length) { showToast('No hay datos para exportar', 'warning'); return; }
+  const competidores = getCompetidoresEdicion();
+  if (!competidores.length) { showToast(`No hay datos en la edición ${edicionVista} para exportar`, 'warning'); return; }
 
   const blob = new Blob([JSON.stringify(competidores, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `competidores_vikingos_${hoy()}.json`;
+  a.download = `competidores_vikingos_${edicionVista}_${hoy()}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
 
 function exportarExcel() {
-  const competidores = getCompetidores();
-  if (!competidores.length) { showToast('No hay datos para exportar', 'warning'); return; }
+  const competidores = getCompetidoresEdicion();
+  if (!competidores.length) { showToast(`No hay datos en la edición ${edicionVista} para exportar`, 'warning'); return; }
   const conteo = contarNumeros(competidores);
 
   const datosFormateados = competidores.map(comp => {
@@ -1972,7 +2190,7 @@ function importarDatos(e) {
 }
 
 function generarNumeroUnico() {
-  const usados = new Set(getCompetidores().map(c => String(c.numero).trim()));
+  const usados = new Set(getCompetidoresEdicion().map(c => String(c.numero).trim()));
   let n;
   let intentos = 0;
   do {
@@ -1983,24 +2201,26 @@ function generarNumeroUnico() {
 }
 
 async function borrarTodosLosCompetidores() {
-  const competidores = getCompetidores();
-  if (!competidores.length) { showToast('No hay competidores para borrar', 'warning'); return; }
+  const todos = getCompetidores();
+  const competidores = getCompetidoresEdicion();
+  if (!competidores.length) { showToast(`No hay competidores en la edición ${edicionVista} para borrar`, 'warning'); return; }
 
-  if (confirm(`¿ESTÁ SEGURO DE QUE DESEA BORRAR TODOS LOS ${competidores.length} COMPETIDORES?\n\nEsta acción no se puede deshacer.`)) {
-    if (confirm("¿REALMENTE ESTÁ SEGURO? Esta acción eliminará permanentemente todos los datos.")) {
+  if (confirm(`¿ESTÁ SEGURO DE QUE DESEA BORRAR TODOS LOS ${competidores.length} COMPETIDORES DE LA EDICIÓN ${edicionVista}?\n\nLas demás ediciones se conservarán.`)) {
+    if (confirm("¿REALMENTE ESTÁ SEGURO? Esta acción eliminará permanentemente los datos de esta edición.")) {
       if (!supabaseClient || !juezAutenticado) {
         showToast('Inicie sesión como juez para borrar registros de la nube', 'error');
         return;
       }
-      const { error } = await supabaseClient.from('competidores').delete().not('id', 'is', null);
+      const { error } = await supabaseClient.from('competidores').delete().eq('edicion', edicionVista);
       if (error) {
-        console.error('No se pudieron borrar todos los competidores en Supabase:', error);
+        console.error('No se pudieron borrar los competidores en Supabase:', error);
         showToast(`No se borró la lista de la nube: ${mensajeErrorNube(error)}`, 'error');
         return;
       }
-      localStorage.removeItem('competidores');
+      const restantes = todos.filter(c => (c.edicion || edicionActiva) !== edicionVista);
+      saveCompetidores(restantes);
       loadCompetitors();
-      showToast(`Se han borrado los ${competidores.length} competidores`, 'error');
+      showToast(`Se han borrado los ${competidores.length} competidores de ${edicionVista}`, 'error');
       document.getElementById('tablasClasificacion').innerHTML = '<div class="pv-empty"><p>Presiona "Generar Clasificación" para comenzar</p></div>';
       renderAvisoPendientes([]);
     }
@@ -2057,8 +2277,8 @@ function itemClasificacion(c) {
 }
 
 function generarClasificacionFinal() {
-  const competidores = getCompetidores();
-  if (!competidores.length) { showToast('No hay competidores registrados para generar la clasificación', 'warning'); return; }
+  const competidores = getCompetidoresEdicion();
+  if (!competidores.length) { showToast(`No hay competidores registrados en la edición ${edicionVista}`, 'warning'); return; }
 
   const hayCambiosTemporales = [...document.querySelectorAll('.td-puesto')].some(campo => campo.value.trim())
     || [...document.querySelectorAll('.grupos-container')].some(panel => panel.style.display !== 'none');

@@ -139,6 +139,74 @@
   stroke-linejoin: round;
 }
 
+.edicion-activa-pill {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-accent);
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  background: rgba(201, 168, 76, 0.12);
+}
+
+.semi-novato-warning {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(231, 76, 60, 0.55);
+  border-left: 4px solid var(--primary-light);
+  background: rgba(192, 57, 43, 0.14);
+  color: #ffd7d3;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.option-card.division-bloqueada {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.option-card.division-bloqueada .card-content {
+  border-color: rgba(231, 76, 60, 0.4);
+}
+
+.pv-stat-edicion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pv-stat-edicion select {
+  background: rgba(10, 11, 14, 0.85);
+  color: var(--gold-accent);
+  border: 1px solid rgba(201, 168, 76, 0.4);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-nueva-edicion {
+  background: rgba(192, 57, 43, 0.2);
+  color: #fff;
+  border: 1px solid rgba(231, 76, 60, 0.55);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-nueva-edicion:hover {
+  background: var(--primary-red);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

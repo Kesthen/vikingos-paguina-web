@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="landing.css?v=202709"/>
 
   <!-- Estilos del Formulario Oficial de Inscripción y Panel de Jueces -->
-  <link rel="stylesheet" href="styles.css?v=202703">
+  <link rel="stylesheet" href="styles.css?v=202704">
 </head>
 
 <body>
@@ -979,6 +979,7 @@
       <!-- Formulario Oficial de Registro de Atleta -->
       <div class="form-container">
         <div class="form-header">
+          <span class="edicion-activa-pill" id="edicionActivaFormBadge">Edición 2027-1</span>
           <h2>Formulario de Inscripción Oficial</h2>
           <p>Diligencia todos los campos obligatorios (*) para reservar tu lugar en tarima. Si compites en más de una categoría, envía un formulario por cada categoría.</p>
           <p class="form-help-inline">¿Dudas con tu inscripción o comprobante? <a href="https://wa.me/573123634033" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></p>
@@ -1149,6 +1150,7 @@
               </label>
 
             </div>
+            <div id="avisoSemiNovato" class="semi-novato-warning" role="alert" style="display:none;"></div>
           </div>
 
           <!-- Subida de Comprobante de Pago -->
@@ -1285,6 +1287,11 @@
           <button type="button" class="pv-stat" onclick="volverAPaginaPrincipal()" style="cursor: pointer; border-color: var(--gold-accent); color: var(--gold-accent);">
             ← Volver al Inicio
           </button>
+          <div class="pv-stat pv-stat-edicion">
+            Edición
+            <select id="selectorEdicionPanel" title="Cambiar edición visible"></select>
+            <button type="button" id="btnNuevaEdicion" class="btn-nueva-edicion" title="Iniciar nueva competencia (archiva la actual)">+ Nueva</button>
+          </div>
           <div class="pv-stat">Competidores <strong id="statTotalAtletas">0</strong></div>
           <div class="pv-stat">En sitio <strong id="statEnSitio">0</strong></div>
           <div class="pv-stat">Recaudado <strong id="statRecaudado" class="pv-verde">$0</strong></div>
@@ -1697,6 +1704,6 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   
   <!-- Script Principal del Sistema -->
-  <script src="script.js?v=202704"></script>
+  <script src="script.js?v=202705"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@ reglamento/                   Imágenes del reglamento
 legacy/index.js               Implementación anterior, no cargada por el sitio actual
 tools/remove_emojis.py        Utilidad manual para quitar emojis del código
 supabase-security-hardening.sql Políticas de acceso para Supabase
+supabase-ediciones-seminovato.sql Columna de edición por año y bloqueo de Semi-novatos repetidos
 _redirects                    Redirección del dominio netlify.app al dominio público
 ```
 
@@ -45,6 +46,7 @@ Visita `http://localhost:8000`. La página carga Google Fonts, SheetJS y el SDK 
 - Los registros se guardan en `public.competidores` y sus archivos en el bucket privado `inscripciones`.
 - El panel requiere usuarios creados en Supabase Auth y permisos de juez reconocidos por `es_juez`.
 - `supabase-security-hardening.sql` define políticas RLS y de Storage. Revisar los nombres de tablas, columnas, bucket y funciones con el esquema real antes de ejecutarlo en **Supabase → SQL Editor**.
+- `supabase-ediciones-seminovato.sql` agrega la columna `edicion` (`2026-1`, `2027-1`, etc.), la tabla `public.config_evento` para cambiar/reiniciar la competencia activa desde el panel de jueces, y la validación `verificar_participacion_previa` / `puede_inscribir_semi_novato` para impedir que atletas con participaciones previas se inscriban en **Semi-novatos**. Ejecutarlo una vez en **Supabase → SQL Editor**.
 
 **Cuidado con las pruebas:** `develop` actualmente comparte la configuración de Supabase del código de `main`. Mientras no se configure un proyecto de pruebas aparte, cualquier prueba que guarde, edite o borre datos puede afectar la base real.
 
